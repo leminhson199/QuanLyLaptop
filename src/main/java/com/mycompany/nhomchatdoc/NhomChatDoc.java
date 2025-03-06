@@ -13,4 +13,7 @@ public class NhomChatDoc {
     public static void main(String[] args) {
         System.out.println("Hello World!");
     }
+    public void duma(){
+        System.out.println("Hello nigga");
+    }
 }
