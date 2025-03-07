@@ -4,12 +4,18 @@
 
 package com.mycompany.nhomchatdoc;
 
+import javax.swing.table.TableModel;
+
 /**
  *
  * @author famut
  */
 public class NhomChatDoc {
 
+    TableModel tbModel;
+    public void init(){
+        
+    }
     public static void main(String[] args) {
         System.out.println("Hello World!");
     }
