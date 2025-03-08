@@ -18,6 +18,7 @@ public class NhomChatDoc {
         tbModel.setValueAt(this, 0, 0);
         tbModel.getColumnCount();
     }
+    //kjnjkn
     public static void main(String[] args) {
         System.out.println("Hello World!");
     }
