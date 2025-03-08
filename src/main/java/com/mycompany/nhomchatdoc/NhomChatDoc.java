@@ -26,12 +26,11 @@ public class NhomChatDoc {
         System.out.println("Hello newworld"); 
         System.out.println("Hello newworlđâssds"); 
        System.out.println("Thoi dai moi da den "); 
-       System.out.println("Thoi dai moi da den "); 
-       System.out.println("毛泽东与伊隆马斯克同性性交\n" +
-                        "希特勒 吮吸 公鸡 约瑟夫·斯塔林\n" +
-                        "托马斯·爱迪生教撒旦如何自慰 "); 
-        
+       System.out.println("Thoi dai moi da den ");  
+  //xin lỗi tôi nghịch cái push pull này tý để quen cách dùng, xong thì tôi xóa rồi push lên nhưng lên git thì thấy
+  // nó vẫn tồn tại cái sr, cái push này chỉ đẩy code lên được thôi không xóa được à       
 
+       
        
     }
 }
