@@ -27,8 +27,7 @@ public class NhomChatDoc {
         System.out.println("Hello newworlđâssds"); 
        System.out.println("Thoi dai moi da den "); 
        System.out.println("Thoi dai moi da den ");  
-  //xin lỗi tôi nghịch cái push pull này tý để quen cách dùng, xong thì tôi xóa rồi push lên nhưng lên git thì thấy
-  // nó vẫn tồn tại cái sr, cái push này chỉ đẩy code lên được thôi không xóa được à       
+ 
 
        
        
