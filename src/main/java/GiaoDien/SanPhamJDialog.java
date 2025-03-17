@@ -48,7 +48,6 @@ DefaultTableModel tbModel;
         txtTenSP = new javax.swing.JTextField();
         jLabel5 = new javax.swing.JLabel();
         cboNCC = new javax.swing.JComboBox<>();
-        cboHang = new javax.swing.JComboBox<>();
         jLabel6 = new javax.swing.JLabel();
         txtKichThuocManHinh = new javax.swing.JTextField();
         jLabel7 = new javax.swing.JLabel();
@@ -62,6 +61,7 @@ DefaultTableModel tbModel;
         jLabel10 = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
         txtimKiem = new javax.swing.JTextField();
+        jTextField1 = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -130,13 +130,6 @@ DefaultTableModel tbModel;
 
         cboNCC.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Microsoft", "gyat" }));
 
-        cboHang.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "lenovo", "dell", "acer" }));
-        cboHang.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                cboHangActionPerformed(evt);
-            }
-        });
-
         jLabel6.setText("Giá");
 
         txtKichThuocManHinh.addActionListener(new java.awt.event.ActionListener() {
@@ -175,7 +168,7 @@ DefaultTableModel tbModel;
                                 .addGroup(layout.createSequentialGroup()
                                     .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 76, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addGap(26, 26, 26)
-                                    .addComponent(cboHang, javax.swing.GroupLayout.PREFERRED_SIZE, 155, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addComponent(jTextField1))
                                 .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGroup(layout.createSequentialGroup()
                                     .addComponent(jLabel2)
@@ -200,8 +193,8 @@ DefaultTableModel tbModel;
                             .addComponent(txtKichThuocManHinh)
                             .addComponent(txtGia)
                             .addComponent(txtSoLuongTonKho, javax.swing.GroupLayout.PREFERRED_SIZE, 122, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addComponent(jScrollPane2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 409, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtimKiem, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 411, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtimKiem, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 411, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 409, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(27, 27, 27))
@@ -245,9 +238,9 @@ DefaultTableModel tbModel;
                                     .addComponent(jLabel3)
                                     .addComponent(cboNCC, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                                 .addGap(18, 18, 18)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(jLabel5)
-                                    .addComponent(cboHang, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                    .addComponent(jTextField1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                             .addGroup(layout.createSequentialGroup()
                                 .addGap(18, 18, 18)
                                 .addComponent(txtGia, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
@@ -265,10 +258,6 @@ DefaultTableModel tbModel;
     private void txtKichThuocManHinhActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtKichThuocManHinhActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtKichThuocManHinhActionPerformed
-
-    private void cboHangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cboHangActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_cboHangActionPerformed
 
     /**
      * @param args the command line arguments
@@ -318,7 +307,6 @@ DefaultTableModel tbModel;
     private javax.swing.JButton btnThem;
     private javax.swing.JButton btnTimKiem;
     private javax.swing.JButton btnXoa;
-    private javax.swing.JComboBox<String> cboHang;
     private javax.swing.JComboBox<String> cboNCC;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
@@ -334,6 +322,7 @@ DefaultTableModel tbModel;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JTextField jTextField1;
     private javax.swing.JTable tblBang;
     private javax.swing.JTextField txtGia;
     private javax.swing.JTextField txtKichThuocManHinh;
