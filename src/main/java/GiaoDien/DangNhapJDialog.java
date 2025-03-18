@@ -4,11 +4,21 @@
  */
 package GiaoDien;
 
+import javax.swing.JOptionPane;
+import java.util.List;
+import javax.swing.table.DefaultTableModel;
+import DAO.NhanVienDao;
+import Model.NhanVien;
+import com.edusys.utils.Auth;
+import com.edusys.utils.MsgBox;
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author admin
  */
 public class DangNhapJDialog extends javax.swing.JDialog {
+private NhanVienDao dao = new NhanVienDao();
 
     /**
      * Creates new form DangNhapJDialog
@@ -19,9 +29,55 @@ public class DangNhapJDialog extends javax.swing.JDialog {
     }
     void dangnhap(){
         String manv=txtMaNV.getText();
-        String matkhau=new String (txtpass.getPassword());
+        String matkhau=new String (txtMatKhau.getPassword());
         
     }
+    void KetThuc(){
+if(MsgBox.confirm(this, "Bạn có muốn kết thúc ứng dụng ?")){
+System.exit(0);
+}
+}
+
+
+void DangNhap() {
+    String strMaNV = txtMaNV.getText().trim();
+    String strPassWord = new String(txtMatKhau.getPassword()).trim();
+
+    // Kiểm tra nhập rỗng
+    if (strMaNV.isEmpty() || strPassWord.isEmpty()) {
+        JOptionPane.showMessageDialog(this, "Vui lòng nhập đầy đủ mã nhân viên và mật khẩu!", "Lỗi", JOptionPane.ERROR_MESSAGE);
+        return;
+    }
+
+    // Lấy nhân viên từ database
+    NhanVien nv = dao.findByID(strMaNV); // Đổi từ selectById thành findByID
+
+    // Kiểm tra tài khoản có tồn tại không
+    if (nv == null) {
+        JOptionPane.showMessageDialog(this, "Sai tên đăng nhập!", "Lỗi", JOptionPane.ERROR_MESSAGE);
+        return;
+    }
+
+    // Kiểm tra mật khẩu
+    if (!nv.getMatKhau().equals(strPassWord)) {
+        JOptionPane.showMessageDialog(this, "Sai mật khẩu!", "Lỗi", JOptionPane.ERROR_MESSAGE);
+        return;
+    }
+
+    // Đăng nhập thành công
+    Auth.user = nv;
+    JOptionPane.showMessageDialog(this, "Đăng nhập thành công!", "Thông báo", JOptionPane.INFORMATION_MESSAGE);
+
+    // Đóng DangNhapJDialog.java và mở TrangChu.java
+    this.dispose();
+    TrangChu trangChu = new TrangChu();
+    trangChu.setVisible(true);
+}
+
+
+
+
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -37,8 +93,8 @@ public class DangNhapJDialog extends javax.swing.JDialog {
         txtMaNV = new javax.swing.JTextField();
         jLabel3 = new javax.swing.JLabel();
         btnDangNhap = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
-        txtpass = new javax.swing.JPasswordField();
+        btnKetThuc = new javax.swing.JButton();
+        txtMatKhau = new javax.swing.JPasswordField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -57,7 +113,12 @@ public class DangNhapJDialog extends javax.swing.JDialog {
             }
         });
 
-        jButton2.setText("Kết thúc");
+        btnKetThuc.setText("Kết thúc");
+        btnKetThuc.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnKetThucActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -70,11 +131,11 @@ public class DangNhapJDialog extends javax.swing.JDialog {
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(btnDangNhap)
                         .addGap(64, 64, 64)
-                        .addComponent(jButton2))
+                        .addComponent(btnKetThuc))
                     .addComponent(jLabel2)
                     .addComponent(jLabel3)
                     .addComponent(txtMaNV, javax.swing.GroupLayout.DEFAULT_SIZE, 271, Short.MAX_VALUE)
-                    .addComponent(txtpass))
+                    .addComponent(txtMatKhau))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
@@ -88,11 +149,11 @@ public class DangNhapJDialog extends javax.swing.JDialog {
                 .addGap(18, 18, 18)
                 .addComponent(jLabel3)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(txtpass, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(txtMatKhau, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnDangNhap)
-                    .addComponent(jButton2))
+                    .addComponent(btnKetThuc))
                 .addGap(0, 26, Short.MAX_VALUE))
         );
 
@@ -100,9 +161,13 @@ public class DangNhapJDialog extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnDangNhapActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDangNhapActionPerformed
-        // TODO add your handling code here:
+        DangNhap();
         
     }//GEN-LAST:event_btnDangNhapActionPerformed
+
+    private void btnKetThucActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKetThucActionPerformed
+        KetThuc();
+    }//GEN-LAST:event_btnKetThucActionPerformed
 
     /**
      * @param args the command line arguments
@@ -148,12 +213,12 @@ public class DangNhapJDialog extends javax.swing.JDialog {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnDangNhap;
-    private javax.swing.JButton jButton2;
+    private javax.swing.JButton btnKetThuc;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JTextField txtMaNV;
-    private javax.swing.JPasswordField txtpass;
+    private javax.swing.JPasswordField txtMatKhau;
     // End of variables declaration//GEN-END:variables
 }
