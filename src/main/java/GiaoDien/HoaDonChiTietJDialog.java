@@ -84,11 +84,7 @@ public class HoaDonChiTietJDialog extends javax.swing.JDialog {
 
         jLabel6.setText("Số lượng");
 
-        jTextField3.setText("jTextField3");
-
         jLabel7.setText("Thành tiền");
-
-        jTextField4.setText("jTextField4");
 
         jButton1.setText("Tìm kiếm");
 
