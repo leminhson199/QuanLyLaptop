@@ -268,12 +268,16 @@ public class NhaCungCapJDialog extends javax.swing.JDialog {
         // TODO add your handling code here:
         try {
             NhaCungCapDAO dao = new NhaCungCapDAO();
-            NhaCungCap ncc = new NhaCungCap();
+            NhaCungCap ncc = new NhaCungCap();      
+            ncc.setTenNCC(txttenNCC.getText());
+            ncc.setSDT(txtsdt.getText());
+            ncc.setEmail(txtemail.getText());
+            ncc.setDiaChi(txtdiachi.getText());
             ncc.setMaNCC(txtmaNCC.getText());
             
             int chon=JOptionPane.showConfirmDialog(this, "Bạn có muốn xóa nhà cung cấp","Thông báo",JOptionPane.YES_NO_OPTION);
             if(chon==JOptionPane.YES_OPTION){
-                if(dao.delete(ncc)){
+                if(dao.update(ncc)){
                     JOptionPane.showMessageDialog(this, "Xóa nhà cung cấp thành công","Thông báo",JOptionPane.INFORMATION_MESSAGE);
                     loadData();
                 }else{

@@ -133,6 +133,11 @@ public class SanPhamJFrame extends javax.swing.JFrame {
         });
 
         btnXoa2.setText("Xóa");
+        btnXoa2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnXoa2ActionPerformed(evt);
+            }
+        });
 
         btnTimKiem2.setText("Tìm kiếm");
 
@@ -386,6 +391,42 @@ public class SanPhamJFrame extends javax.swing.JFrame {
     private void cboMaNCCActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cboMaNCCActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_cboMaNCCActionPerformed
+
+    private void btnXoa2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnXoa2ActionPerformed
+        // TODO add your handling code here:
+        if (txtMaSP.getText().equals("")) {
+            JOptionPane.showMessageDialog(this, "Moi nhap ma san pham");
+            return;
+        }
+        try {
+            SanPhamDAO dao = new SanPhamDAO();
+            SanPham sp = new SanPham();
+            sp.setMasp(txtMaSP.getText());
+            String tenNCC = (String) cboMaNCC.getSelectedItem();
+            if (tenNCC == null) {
+                JOptionPane.showMessageDialog(this, "Vui lòng chọn nhà cung cấp!", "Thông báo", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+            sp.setMancc(nccMap.get(tenNCC)); // Lấy MaNCC từ HashMap
+            sp.setTensp(txtTenSP.getText());
+            sp.setHang(txthang.getText());
+            sp.setGia(Float.parseFloat(txtgia.getText()));
+            sp.setSoluongtonkho(Integer.parseInt(txtSoLuongTonKho.getText()));
+            sp.setMota(txtMoTa.getText());
+
+            int chon = JOptionPane.showConfirmDialog(this, "Bạn có muốn xóa sản phẩm?", "Thông báo", JOptionPane.YES_NO_OPTION);
+            if (chon == JOptionPane.YES_OPTION) {
+                if (dao.delete(sp)) {
+                    JOptionPane.showMessageDialog(this, "Xóa sản phẩm thành công", "Thông báo", JOptionPane.INFORMATION_MESSAGE);
+                    loadData();
+                } else {
+                    JOptionPane.showMessageDialog(this, "Xóa sản phẩm thất bại", "Thông báo", JOptionPane.ERROR_MESSAGE);
+                }
+            }
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "Giá hoặc số lượng tồn kho phải là số!", "Lỗi", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_btnXoa2ActionPerformed
 
     /**
      * @param args the command line arguments

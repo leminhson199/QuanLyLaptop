@@ -59,6 +59,20 @@ public class SanPhamDAO {
         }
         return false;
     }
+    public boolean delete(SanPham sp){
+        String sql="DELETE FROM SANPHAM WHERE MaSP=?";
+        try {
+            Connection conn = DataConnection.open();
+            PreparedStatement p = conn.prepareStatement(sql);           
+           
+            p.setString(1, sp.getMasp());
+            
+            return p.executeUpdate()>0;
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return false;
+    }
     
     public List<SanPham> FindAll(){
         String sql="Select * from SANPHAM";
