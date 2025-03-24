@@ -4,19 +4,53 @@
  */
 package GiaoDien;
 
+import DAO.NhaCungCapDAO;
+import DAO.SanPhamDAO;
+import Model.NhaCungCap;
+import Model.SanPham;
+import java.util.ArrayList;
+import java.util.List;
+import javax.swing.DefaultComboBoxModel;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author admin
  */
 public class SanPhamJFrame extends javax.swing.JFrame {
-
+    DefaultTableModel tbModel;
+    
     /**
      * Creates new form SanPhamJDialogg
      */
     public SanPhamJFrame() {
         initComponents();
+        init();
+        loadComBoBox();
+        loadData();
     }
-
+    public void init(){
+        tbModel = new DefaultTableModel();
+        tbModel.setColumnIdentifiers(new String[]{"Mã sản phẩm","Mã nhà cung cấp","Tên sản phẩm","Giá","Số lượng tồn kho","Hãng","Mô tả"});
+        tblBang.setModel(tbModel);
+    }
+    public void loadComBoBox(){
+        SanPhamDAO dao = new SanPhamDAO();
+    ArrayList<NhaCungCap> list = dao.getcboMaNCC();
+    cboMaNCC.removeAllItems();
+    for (NhaCungCap ncc : list) {
+        cboMaNCC.addItem(ncc.getTenNCC());
+    }
+    }
+    public void loadData(){
+        tbModel.setNumRows(0);
+        SanPhamDAO dao = new SanPhamDAO();
+        List<SanPham> list = dao.FindAll();
+        for (SanPham sp : list) {
+            tbModel.addRow(new Object[]{sp.getMasp(),sp.getMancc(),sp.getTensp(),sp.getGia(),sp.getGia(),sp.getSoluongtonkho(),sp.getHang(),sp.getMota()});
+        }
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -40,16 +74,14 @@ public class SanPhamJFrame extends javax.swing.JFrame {
         btnTimKiem2 = new javax.swing.JButton();
         btnLamMoi2 = new javax.swing.JButton();
         jLabel5 = new javax.swing.JLabel();
-        cboNCC = new javax.swing.JComboBox<>();
+        cboMaNCC = new javax.swing.JComboBox<>();
         jLabel6 = new javax.swing.JLabel();
-        txtKichThuocManHinh = new javax.swing.JTextField();
-        jLabel7 = new javax.swing.JLabel();
+        txtgia = new javax.swing.JTextField();
         jLabel2 = new javax.swing.JLabel();
-        txtGia = new javax.swing.JTextField();
         txtimKiem = new javax.swing.JTextField();
         jLabel3 = new javax.swing.JLabel();
         jLabel8 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
+        txthang = new javax.swing.JTextField();
         txtMaSP = new javax.swing.JTextField();
         txtSoLuongTonKho = new javax.swing.JTextField();
         jLabel10 = new javax.swing.JLabel();
@@ -68,13 +100,26 @@ public class SanPhamJFrame extends javax.swing.JFrame {
 
         txtMoTa.setColumns(20);
         txtMoTa.setRows(5);
+        txtMoTa.setText("God");
         jScrollPane2.setViewportView(txtMoTa);
+
+        txtTenSP.setText("DELL G15 5525");
 
         jPanel4.setBorder(javax.swing.BorderFactory.createEtchedBorder());
 
         btnThem2.setText("Thêm");
+        btnThem2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnThem2ActionPerformed(evt);
+            }
+        });
 
         btnCapNhap2.setText("Cập nhập");
+        btnCapNhap2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCapNhap2ActionPerformed(evt);
+            }
+        });
 
         btnXoa2.setText("Xóa");
 
@@ -114,17 +159,21 @@ public class SanPhamJFrame extends javax.swing.JFrame {
 
         jLabel5.setText("Hãng");
 
-        cboNCC.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Microsoft", "gyat" }));
-
-        jLabel6.setText("Giá");
-
-        txtKichThuocManHinh.addActionListener(new java.awt.event.ActionListener() {
+        cboMaNCC.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "NCC01" }));
+        cboMaNCC.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                txtKichThuocManHinhActionPerformed(evt);
+                cboMaNCCActionPerformed(evt);
             }
         });
 
-        jLabel7.setText("Kích thước màn hình");
+        jLabel6.setText("Giá");
+
+        txtgia.setText("200000");
+        txtgia.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtgiaActionPerformed(evt);
+            }
+        });
 
         jLabel2.setText("Tìm kiếm");
 
@@ -132,17 +181,21 @@ public class SanPhamJFrame extends javax.swing.JFrame {
 
         jLabel8.setText("Số lượng tồn kho");
 
-        jLabel10.setText("Mã nhà cung cấp");
+        txthang.setText("Dell");
+
+        txtSoLuongTonKho.setText("2");
+
+        jLabel10.setText("Tên nhà cung cấp");
 
         tblBang.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
+                {"SP01", "DELL G15 5525", "NCC01", "200000", "2", "Dell", "God"},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null}
             },
             new String [] {
-                "Title 1", "Title 2", "Title 3", "Title 4"
+                "Mã sản phẩm", "Tên sản phẩm", "Mã nhà cung cấp", "Giá", "Số lượng tồn kho", "Hãng", "Mô tả"
             }
         ));
         jScrollPane1.setViewportView(tblBang);
@@ -158,43 +211,49 @@ public class SanPhamJFrame extends javax.swing.JFrame {
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(txtimKiem, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 411, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                    .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 409, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addGroup(layout.createSequentialGroup()
+                                                .addComponent(jLabel3)
+                                                .addGap(29, 29, 29)
+                                                .addComponent(txtMaSP, javax.swing.GroupLayout.PREFERRED_SIZE, 157, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                            .addComponent(jLabel2))
+                                        .addGroup(layout.createSequentialGroup()
+                                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                                .addComponent(jLabel10)
+                                                .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                                .addComponent(txtTenSP, javax.swing.GroupLayout.PREFERRED_SIZE, 155, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                .addComponent(cboMaNCC, javax.swing.GroupLayout.PREFERRED_SIZE, 155, javax.swing.GroupLayout.PREFERRED_SIZE))))
                                     .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                                         .addGroup(layout.createSequentialGroup()
-                                            .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 76, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addGap(26, 26, 26)
-                                            .addComponent(jTextField1))
-                                        .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addGap(38, 38, 38)
+                                            .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                            .addComponent(txtgia, javax.swing.GroupLayout.PREFERRED_SIZE, 181, javax.swing.GroupLayout.PREFERRED_SIZE))
                                         .addGroup(layout.createSequentialGroup()
-                                            .addComponent(jLabel3)
-                                            .addGap(29, 29, 29)
-                                            .addComponent(txtMaSP, javax.swing.GroupLayout.PREFERRED_SIZE, 157, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                        .addComponent(jLabel2))
-                                    .addGroup(layout.createSequentialGroup()
-                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                            .addComponent(jLabel10)
-                                            .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                            .addComponent(txtTenSP, javax.swing.GroupLayout.PREFERRED_SIZE, 155, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(cboNCC, javax.swing.GroupLayout.PREFERRED_SIZE, 155, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                                .addGap(18, 18, 18)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                    .addComponent(jLabel7, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                    .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                    .addComponent(txtKichThuocManHinh)
-                                    .addComponent(txtGia)
-                                    .addComponent(txtSoLuongTonKho, javax.swing.GroupLayout.PREFERRED_SIZE, 122, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                            .addComponent(txtimKiem, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 411, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jScrollPane2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 409, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                            .addGap(18, 18, 18)
+                                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                                .addGroup(layout.createSequentialGroup()
+                                                    .addComponent(jLabel5)
+                                                    .addGap(18, 18, 18)
+                                                    .addComponent(txthang))
+                                                .addGroup(layout.createSequentialGroup()
+                                                    .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                                    .addComponent(txtSoLuongTonKho))))))))
                         .addGap(18, 18, 18)
                         .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(21, 21, 21))
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 682, Short.MAX_VALUE))
+                    .addComponent(jScrollPane1))
                 .addContainerGap())
         );
         layout.setVerticalGroup(
@@ -207,41 +266,38 @@ public class SanPhamJFrame extends javax.swing.JFrame {
                     .addComponent(txtimKiem, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(146, 146, 146)
-                        .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                                 .addComponent(jLabel3)
                                 .addComponent(txtMaSP, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                .addComponent(jLabel7)
-                                .addComponent(txtKichThuocManHinh, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(jLabel6)
+                                .addComponent(txtgia, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createSequentialGroup()
                                 .addGap(13, 13, 13)
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                    .addComponent(jLabel6)
                                     .addComponent(txtTenSP, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(jLabel4))
                                 .addGap(18, 18, 18)
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                    .addComponent(jLabel8)
-                                    .addComponent(txtSoLuongTonKho, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(jLabel10)
-                                    .addComponent(cboNCC, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGap(18, 18, 18)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jLabel5)
-                                    .addComponent(jTextField1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                    .addComponent(cboMaNCC, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel5)))
                             .addGroup(layout.createSequentialGroup()
+                                .addGap(16, 16, 16)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(jLabel8)
+                                    .addComponent(txtSoLuongTonKho, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                                 .addGap(18, 18, 18)
-                                .addComponent(txtGia, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jLabel9))
-                    .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 37, Short.MAX_VALUE)
+                                .addComponent(txthang, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(36, 36, 36)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel9))))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 47, Short.MAX_VALUE)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 138, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(20, 20, 20))
         );
@@ -249,9 +305,67 @@ public class SanPhamJFrame extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void txtKichThuocManHinhActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtKichThuocManHinhActionPerformed
+    private void txtgiaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtgiaActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_txtKichThuocManHinhActionPerformed
+    }//GEN-LAST:event_txtgiaActionPerformed
+
+    private void btnThem2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnThem2ActionPerformed
+        // TODO add your handling code here:
+         try {
+            SanPhamDAO dao= new SanPhamDAO();
+            SanPham sp = new SanPham();
+            sp.setMasp(txtMaSP.getText());
+            sp.setMancc(String.valueOf(cboMaNCC.getSelectedItem()));
+            sp.setTensp(txtTenSP.getText());
+            sp.setHang(txthang.getText());
+            sp.setGia(Float.parseFloat(txtgia.getText()));
+            sp.setSoluongtonkho(Integer.parseInt(txtSoLuongTonKho.getText()));
+            sp.setMota(txtMoTa.getText());
+
+            int chon=JOptionPane.showConfirmDialog(this, "Bạn có muốn thêm sản phẩm","Thông báo",JOptionPane.YES_NO_OPTION);
+            if(chon==JOptionPane.YES_OPTION){
+                if(dao.insert(sp)){
+                    JOptionPane.showMessageDialog(this, "Thêm sản phẩm thành công","Thông báo",JOptionPane.INFORMATION_MESSAGE);
+                    loadData();
+                }else{
+                    JOptionPane.showMessageDialog(this, "Thêm sản phẩm cấp thất bại","Thông báo",JOptionPane.ERROR_MESSAGE);
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }//GEN-LAST:event_btnThem2ActionPerformed
+
+    private void btnCapNhap2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCapNhap2ActionPerformed
+        // TODO add your handling code here:
+        try {
+            SanPhamDAO dao= new SanPhamDAO();
+            SanPham sp = new SanPham();
+            sp.setMasp(txtMaSP.getText());
+            sp.setMancc(String.valueOf(cboMaNCC.getSelectedItem()));
+            sp.setTensp(txtTenSP.getText());
+            sp.setHang(txthang.getText());
+            sp.setGia(Float.parseFloat(txtgia.getText()));
+            sp.setSoluongtonkho(Integer.parseInt(txtSoLuongTonKho.getText()));
+            sp.setMota(txtMoTa.getText());
+
+            int chon=JOptionPane.showConfirmDialog(this, "Bạn có muốn thêm sản phẩm","Thông báo",JOptionPane.YES_NO_OPTION);
+            if(chon==JOptionPane.YES_OPTION){
+                if(dao.update(sp)){
+                    JOptionPane.showMessageDialog(this, "Thêm sản phẩm thành công","Thông báo",JOptionPane.INFORMATION_MESSAGE);
+                    loadData();
+                }else{
+                    JOptionPane.showMessageDialog(this, "Thêm sản phẩm cấp thất bại","Thông báo",JOptionPane.ERROR_MESSAGE);
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }//GEN-LAST:event_btnCapNhap2ActionPerformed
+
+    private void cboMaNCCActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cboMaNCCActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cboMaNCCActionPerformed
 
     /**
      * @param args the command line arguments
@@ -295,7 +409,7 @@ public class SanPhamJFrame extends javax.swing.JFrame {
     private javax.swing.JButton btnThem2;
     private javax.swing.JButton btnTimKiem2;
     private javax.swing.JButton btnXoa2;
-    private javax.swing.JComboBox<String> cboNCC;
+    private javax.swing.JComboBox<String> cboMaNCC;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel2;
@@ -303,21 +417,19 @@ public class SanPhamJFrame extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
-    private javax.swing.JTextField jTextField1;
     private javax.swing.JTable tblBang;
-    private javax.swing.JTextField txtGia;
-    private javax.swing.JTextField txtKichThuocManHinh;
     private javax.swing.JTextField txtMaSP;
     private javax.swing.JTextArea txtMoTa;
     private javax.swing.JTextField txtSoLuongTonKho;
     private javax.swing.JTextField txtTenSP;
+    private javax.swing.JTextField txtgia;
+    private javax.swing.JTextField txthang;
     private javax.swing.JTextField txtimKiem;
     // End of variables declaration//GEN-END:variables
 }

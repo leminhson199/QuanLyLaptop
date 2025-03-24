@@ -17,7 +17,7 @@ import java.util.List;
  */
 public class NhaCungCapDAO {
     public List<NhaCungCap> FindAll(){
-        String sql="Select * from NhaCungCap";
+        String sql="Select * from NHACUNGCAP";
         try {
             Connection conn = DataConnection.open();
             PreparedStatement p = conn.prepareStatement(sql);
@@ -27,7 +27,7 @@ public class NhaCungCapDAO {
                 NhaCungCap ncc = new NhaCungCap();
                 ncc.setMaNCC(rs.getString("MaNCC"));
                 ncc.setTenNCC(rs.getString("TenNCC"));
-                ncc.setSDT(rs.getString("SDT"));
+                ncc.setSDT(rs.getString("SoDienThoai"));
                 ncc.setEmail(rs.getString("Email"));
                 ncc.setDiaChi(rs.getString("DiaChi"));
                 list.add(ncc);
@@ -41,7 +41,7 @@ public class NhaCungCapDAO {
     }
     
     public NhaCungCap FindId(String maNCC){
-        String sql="Select * from NhaCungCap where MaNCC=?";
+        String sql="Select * from NHACUNGCAP where MaNCC=?";
         try {
             Connection conn = DataConnection.open();
             PreparedStatement p = conn.prepareStatement(sql);
@@ -51,7 +51,7 @@ public class NhaCungCapDAO {
                 NhaCungCap ncc = new NhaCungCap();
                 ncc.setMaNCC(rs.getString("MaNCC"));
                 ncc.setTenNCC(rs.getString("TenNCC"));
-                ncc.setSDT(rs.getString("SDT"));
+                ncc.setSDT(rs.getString("SoDienThoai"));
                 ncc.setEmail(rs.getString("Email"));
                 ncc.setDiaChi(rs.getString("DiaChi"));
                 
@@ -65,7 +65,7 @@ public class NhaCungCapDAO {
     }
     
     public boolean insert(NhaCungCap ncc){
-        String sql="Insert into NhaCungCap (MaNCC,TenNCC,SDT,Email,DiaChi)"
+        String sql="Insert into NHACUNGCAP (MaNCC,TenNCC,SoDienThoai,Email,DiaChi)"
                 + "values(?,?,?,?,?)";
         try {
             Connection conn = DataConnection.open();

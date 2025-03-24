@@ -90,7 +90,7 @@ DefaultTableModel tbModel;
             }
         });
 
-        jLabel4.setText("Gmail");
+        jLabel4.setText("Email");
 
         btnXoa.setText("Xóa");
         btnXoa.addActionListener(new java.awt.event.ActionListener() {
@@ -108,6 +108,7 @@ DefaultTableModel tbModel;
             }
         });
 
+        txtMaKH.setText("KH01");
         txtMaKH.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtMaKHActionPerformed(evt);
@@ -121,21 +122,29 @@ DefaultTableModel tbModel;
             }
         });
 
+        txtTenKH.setText("Long Vin");
+
+        txtGmail.setText("longlong@gmail.com");
+
         jButton1.setText("Tìm");
+
+        txtSDT.setText("0945617853");
 
         jLabel7.setText("Tìm kiếm");
 
         jLabel6.setText("Địa chỉ");
 
+        txtDiaChi.setText("Hà Nội");
+
         tblBang.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
+                {"KH01", "Long Vin", "longlong@gmail.com", "0945617853", "Hà Nội"},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null}
             },
             new String [] {
-                "Title 1", "Title 2", "Title 3", "Title 4"
+                "Mã khách hàng", "Tên khách hàng", "Email", "Số điện thoại", "Địa chỉ"
             }
         ));
         tblBang.addMouseListener(new java.awt.event.MouseAdapter() {

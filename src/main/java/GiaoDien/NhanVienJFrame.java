@@ -308,13 +308,13 @@ private  DefaultTableModel tblModel;
         jLabel9 = new javax.swing.JLabel();
         rdoNam = new javax.swing.JRadioButton();
         rdoNu = new javax.swing.JRadioButton();
-        txtMatKhau = new javax.swing.JTextField();
         jPanel2 = new javax.swing.JPanel();
         btnLamMoi = new javax.swing.JButton();
         btnXoa = new javax.swing.JButton();
         btnSua = new javax.swing.JButton();
         btnThem = new javax.swing.JButton();
         btnTimKiem = new javax.swing.JButton();
+        txtMatKhau = new javax.swing.JPasswordField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -330,17 +330,23 @@ private  DefaultTableModel tblModel;
 
         jLabel7.setText("Chức vụ");
 
+        txtMaNV.setText("NV01");
+
         jLabel8.setText("Tìm kiếm");
+
+        txtTenNV.setText("Nguyễn Đăng Khoa");
+
+        txtEmail.setText("khoadang@gmail.com");
 
         Table.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
+                {"NV01", "Nguyễn Đăng Khoa", "123", "khoadang@gmail.com", "0987456321", "Quản lý", "Nam"},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null}
             },
             new String [] {
-                "Title 1", "Title 2", "Title 3", "Title 4"
+                "Mã NV", "Tên NV", "Mật khẩu", "Email", "SDT", "Chức vụ", "Giới tính"
             }
         ));
         Table.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -350,6 +356,7 @@ private  DefaultTableModel tblModel;
         });
         jScrollPane1.setViewportView(Table);
 
+        txtSdt.setText("0987456321");
         txtSdt.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtSdtActionPerformed(evt);
@@ -442,6 +449,8 @@ private  DefaultTableModel tblModel;
                 .addContainerGap())
         );
 
+        txtMatKhau.setText("123");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -474,8 +483,8 @@ private  DefaultTableModel tblModel;
                                             .addComponent(jLabel4))
                                         .addGap(42, 42, 42)
                                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                            .addComponent(txtMatKhau)
-                                            .addComponent(txtEmail, javax.swing.GroupLayout.DEFAULT_SIZE, 330, Short.MAX_VALUE))))
+                                            .addComponent(txtEmail, javax.swing.GroupLayout.DEFAULT_SIZE, 330, Short.MAX_VALUE)
+                                            .addComponent(txtMatKhau))))
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(33, 33, 33))
@@ -661,7 +670,7 @@ private  DefaultTableModel tblModel;
     private javax.swing.JRadioButton rdoQuanLy;
     private javax.swing.JTextField txtEmail;
     private javax.swing.JTextField txtMaNV;
-    private javax.swing.JTextField txtMatKhau;
+    private javax.swing.JPasswordField txtMatKhau;
     private javax.swing.JTextField txtSdt;
     private javax.swing.JTextField txtTenNV;
     private javax.swing.JTextField txttimKiem;

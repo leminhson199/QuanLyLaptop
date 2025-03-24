@@ -74,11 +74,19 @@ public class HoaDonJFrame extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
+        jTextField3.setText("KH01");
+
         jLabel5.setText("Ngày tạo");
 
         jLabel7.setText("Mã nhân viên");
 
+        jTextField4.setText("20/3/2025");
+
+        jTextField6.setText("NV01");
+
         jLabel6.setText("Tổng tiền");
+
+        jTextField5.setText("200000");
 
         jButton1.setText("Tìm kiếm");
 
@@ -96,19 +104,21 @@ public class HoaDonJFrame extends javax.swing.JFrame {
 
         jLabel3.setText("Tìm kiếm");
 
+        jTextField2.setText("HD01");
+
         jButton5.setText("Xóa");
 
         jLabel4.setText("Mã khách hàng");
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
+                {"HD01", "KH01", "NV01", "20/3/2025", "200000"},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null}
             },
             new String [] {
-                "Title 1", "Title 2", "Title 3", "Title 4"
+                "Mã hóa đơn", "Mã khách hàng", "Mã nhân viên", "Ngày tạo", "Tổng tiền"
             }
         ));
         jScrollPane1.setViewportView(jTable1);
@@ -191,6 +201,8 @@ public class HoaDonJFrame extends javax.swing.JFrame {
 
         jTabbedPane1.addTab("Hóa đơn", jPanel1);
 
+        jTextField7.setText("200000");
+
         jButton6.setText("Tìm kiếm");
 
         jLabel8.setText("Mã hóa đơn chi tiết");
@@ -201,9 +213,11 @@ public class HoaDonJFrame extends javax.swing.JFrame {
 
         jButton8.setText("Sửa");
 
+        jTextField9.setText("HDCT01");
+
         jButton9.setText("Xóa");
 
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "HD01" }));
 
         jButton10.setText("Làm mới");
 
@@ -211,13 +225,13 @@ public class HoaDonJFrame extends javax.swing.JFrame {
 
         jTable2.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
+                {"HDCT01", "HD01", "DH01", "1", "200000"},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null}
             },
             new String [] {
-                "Title 1", "Title 2", "Title 3", "Title 4"
+                "Mã hóa đơn chi tiết", "Mã hóa đơn", "Mã đơn hàng", "Số lượng", "Thành tiền"
             }
         ));
         jScrollPane2.setViewportView(jTable2);
@@ -226,9 +240,11 @@ public class HoaDonJFrame extends javax.swing.JFrame {
         jLabel11.setText("HÓA ĐƠN CHI TIẾT");
         jPanel4.add(jLabel11);
 
-        jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "DH01" }));
 
         jLabel12.setText("Số lượng");
+
+        jTextField10.setText("1");
 
         jLabel13.setText("Thành tiền");
 

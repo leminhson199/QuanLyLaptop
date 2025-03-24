@@ -84,16 +84,23 @@ DefaultTableModel tbModel;
         jLabel3.setText("Tên nhà cung cấp");
 
         btnClear.setText("Làm mới");
+        btnClear.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnClearActionPerformed(evt);
+            }
+        });
+
+        txttenNCC.setText("Computer 918");
 
         tblBang.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
+                {"NCC01", "Computer 918", "0123987654", "JQK918@gmail.com", "Long Biên"},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null}
             },
             new String [] {
-                "Title 1", "Title 2", "Title 3", "Title 4"
+                "Mã nhà cung cấp", "Tên nhà cung cấp", "Số điện thoại", "Email", "Địa chỉ"
             }
         ));
         tblBang.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -105,13 +112,19 @@ DefaultTableModel tbModel;
 
         jLabel4.setText("Số điện thoại");
 
+        txtsdt.setText("0123987654");
+
         jLabel7.setText("Tìm kiếm");
 
         jLabel5.setText("Email");
 
+        txtemail.setText("JQK918@gmail.com");
+
         jButton1.setText("Tìm");
 
         jLabel6.setText("Địa chỉ");
+
+        txtdiachi.setText("Long Biên");
 
         btnThem.setText("Thêm");
         btnThem.addActionListener(new java.awt.event.ActionListener() {
@@ -128,6 +141,8 @@ DefaultTableModel tbModel;
                 btnSuaActionPerformed(evt);
             }
         });
+
+        txtmaNCC.setText("NCC01");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -299,6 +314,11 @@ DefaultTableModel tbModel;
             e.printStackTrace();
         }
     }//GEN-LAST:event_btnSuaActionPerformed
+
+    private void btnClearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClearActionPerformed
+        // TODO add your handling code here:
+        
+    }//GEN-LAST:event_btnClearActionPerformed
 
     /**
      * @param args the command line arguments
