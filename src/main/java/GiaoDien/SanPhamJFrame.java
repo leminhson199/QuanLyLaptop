@@ -111,10 +111,7 @@ public class SanPhamJFrame extends javax.swing.JFrame {
 
         txtMoTa.setColumns(20);
         txtMoTa.setRows(5);
-        txtMoTa.setText("God");
         jScrollPane2.setViewportView(txtMoTa);
-
-        txtTenSP.setText("DELL G15 5525");
 
         jPanel4.setBorder(javax.swing.BorderFactory.createEtchedBorder());
 
@@ -140,6 +137,11 @@ public class SanPhamJFrame extends javax.swing.JFrame {
         });
 
         btnTimKiem2.setText("Tìm kiếm");
+        btnTimKiem2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnTimKiem2ActionPerformed(evt);
+            }
+        });
 
         btnLamMoi2.setText("Làm mới");
 
@@ -175,7 +177,6 @@ public class SanPhamJFrame extends javax.swing.JFrame {
 
         jLabel5.setText("Hãng");
 
-        cboMaNCC.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "NCC01" }));
         cboMaNCC.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 cboMaNCCActionPerformed(evt);
@@ -184,7 +185,6 @@ public class SanPhamJFrame extends javax.swing.JFrame {
 
         jLabel6.setText("Giá");
 
-        txtgia.setText("200000");
         txtgia.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtgiaActionPerformed(evt);
@@ -196,10 +196,6 @@ public class SanPhamJFrame extends javax.swing.JFrame {
         jLabel3.setText("Mã sản phẩm");
 
         jLabel8.setText("Số lượng tồn kho");
-
-        txthang.setText("Dell");
-
-        txtSoLuongTonKho.setText("2");
 
         jLabel10.setText("Tên nhà cung cấp");
 
@@ -214,6 +210,11 @@ public class SanPhamJFrame extends javax.swing.JFrame {
                 "Title 1", "Title 2", "Title 3", "Title 4", "Title 5", "Title 6", "Title 7"
             }
         ));
+        tblBang.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tblBangMouseClicked(evt);
+            }
+        });
         jScrollPane1.setViewportView(tblBang);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -427,6 +428,28 @@ public class SanPhamJFrame extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Giá hoặc số lượng tồn kho phải là số!", "Lỗi", JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_btnXoa2ActionPerformed
+
+    private void tblBangMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblBangMouseClicked
+        // TODO add your handling code here:
+        int row=tblBang.getSelectedRow();
+        if(row>=0){
+            String ma=(String) tblBang.getValueAt(row, 0);
+            SanPhamDAO dao = new SanPhamDAO();
+            SanPham sp = dao.FindId(ma);
+            txtMaSP.setText(sp.getMasp());
+            cboMaNCC.setSelectedItem(String.valueOf(sp.getMancc()));
+            txtTenSP.setText(sp.getTensp());
+            txthang.setText(sp.getHang());
+            txtgia.setText(String.valueOf(sp.getGia()));
+            txtSoLuongTonKho.setText(String.valueOf(sp.getSoluongtonkho()));
+             txtMoTa.setText(sp.getMota());
+        }
+    }//GEN-LAST:event_tblBangMouseClicked
+
+    private void btnTimKiem2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTimKiem2ActionPerformed
+        // TODO add your handling code here:
+        
+    }//GEN-LAST:event_btnTimKiem2ActionPerformed
 
     /**
      * @param args the command line arguments

@@ -99,33 +99,32 @@ public class SanPhamDAO {
         }
         return null;
     }
-    
-//    public List<NhaCungCap> FindMaNCC(){
-//        String sql="Select MaNCC from NHACUNGCAP";
-//        try {
-//            Connection conn = DataConnection.open();
-//            PreparedStatement p = conn.prepareStatement(sql);
-//            List<SanPham> list = new ArrayList<>();
-//            ResultSet rs = p.executeQuery();
-//            while(rs.next()){
-//                SanPham sp = new SanPham();
-//                sp.setMasp(rs.getString("MaSP"));
-//                sp.setMancc(rs.getString("MaNCC"));
-//                sp.setTensp(rs.getString("TenSP"));
-//                sp.setHang(rs.getString("Hang"));
-//                sp.setGia(rs.getFloat("Gia"));
-//                sp.setSoluongtonkho(rs.getInt("SoLuongTonKho"));
-//                sp.setMota(rs.getString("MoTa"));
-//                list.add(sp);
-//                
-//            }
-//            return list;
-//        } catch (Exception e) {
-//            e.printStackTrace();
-//        }
-//        return null;
-//    }
-    
+    public SanPham FindId(String maSP){
+        String sql="Select * from SANPHAM where MaSP=?";
+        try {
+            Connection conn = DataConnection.open();
+            PreparedStatement p = conn.prepareStatement(sql);
+            p.setString(1, maSP);
+            ResultSet rs = p.executeQuery();
+            while(rs.next()){
+                
+                SanPham sp = new SanPham();
+                sp.setMasp(rs.getString("MaSP"));
+                sp.setMancc(rs.getString("MaNCC"));
+                sp.setTensp(rs.getString("TenSP"));
+                sp.setHang(rs.getString("Hang"));
+                sp.setGia(rs.getFloat("Gia"));
+                sp.setSoluongtonkho(rs.getInt("SoLuongTonKho"));
+                sp.setMota(rs.getString("MoTa"));
+                
+                return sp;
+                
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
     public ArrayList<NhaCungCap> getcboMaNCC(){
         ArrayList<NhaCungCap> getMaNCC = new ArrayList<>();
         String sql="Select MaNCC,TenNCC from NHACUNGCAP";

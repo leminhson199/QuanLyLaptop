@@ -127,6 +127,11 @@ DefaultTableModel tbModel;
         txtGmail.setText("longlong@gmail.com");
 
         jButton1.setText("Tìm");
+        jButton1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton1ActionPerformed(evt);
+            }
+        });
 
         txtSDT.setText("0945617853");
 
@@ -336,6 +341,10 @@ DefaultTableModel tbModel;
             txtDiaChi.setText(kh.getDiaChi());
         }
     }//GEN-LAST:event_tblBangMouseClicked
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton1ActionPerformed
 
     /**
      * @param args the command line arguments

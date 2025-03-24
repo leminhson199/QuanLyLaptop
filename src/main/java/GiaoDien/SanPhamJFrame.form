@@ -192,15 +192,11 @@
           <Properties>
             <Property name="columns" type="int" value="20"/>
             <Property name="rows" type="int" value="5"/>
-            <Property name="text" type="java.lang.String" value="God"/>
           </Properties>
         </Component>
       </SubComponents>
     </Container>
     <Component class="javax.swing.JTextField" name="txtTenSP">
-      <Properties>
-        <Property name="text" type="java.lang.String" value="DELL G15 5525"/>
-      </Properties>
     </Component>
     <Container class="javax.swing.JPanel" name="jPanel4">
       <Properties>
@@ -274,6 +270,9 @@
           <Properties>
             <Property name="text" type="java.lang.String" value="T&#xec;m ki&#x1ebf;m"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnTimKiem2ActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="btnLamMoi2">
           <Properties>
@@ -290,9 +289,7 @@
     <Component class="javax.swing.JComboBox" name="cboMaNCC">
       <Properties>
         <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-          <StringArray count="1">
-            <StringItem index="0" value="NCC01"/>
-          </StringArray>
+          <StringArray count="0"/>
         </Property>
       </Properties>
       <Events>
@@ -308,9 +305,6 @@
       </Properties>
     </Component>
     <Component class="javax.swing.JTextField" name="txtgia">
-      <Properties>
-        <Property name="text" type="java.lang.String" value="200000"/>
-      </Properties>
       <Events>
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtgiaActionPerformed"/>
       </Events>
@@ -333,16 +327,10 @@
       </Properties>
     </Component>
     <Component class="javax.swing.JTextField" name="txthang">
-      <Properties>
-        <Property name="text" type="java.lang.String" value="Dell"/>
-      </Properties>
     </Component>
     <Component class="javax.swing.JTextField" name="txtMaSP">
     </Component>
     <Component class="javax.swing.JTextField" name="txtSoLuongTonKho">
-      <Properties>
-        <Property name="text" type="java.lang.String" value="2"/>
-      </Properties>
     </Component>
     <Component class="javax.swing.JLabel" name="jLabel10">
       <Properties>
@@ -412,6 +400,9 @@
               <TableHeader reorderingAllowed="true" resizingAllowed="true"/>
             </Property>
           </Properties>
+          <Events>
+            <EventHandler event="mouseClicked" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="tblBangMouseClicked"/>
+          </Events>
         </Component>
       </SubComponents>
     </Container>
