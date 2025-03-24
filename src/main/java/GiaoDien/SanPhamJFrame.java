@@ -144,6 +144,11 @@ public class SanPhamJFrame extends javax.swing.JFrame {
         });
 
         btnLamMoi2.setText("Làm mới");
+        btnLamMoi2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnLamMoi2ActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
         jPanel4.setLayout(jPanel4Layout);
@@ -332,11 +337,7 @@ public class SanPhamJFrame extends javax.swing.JFrame {
             SanPhamDAO dao = new SanPhamDAO();
             SanPham sp = new SanPham();
             sp.setMasp(txtMaSP.getText());
-            String tenNCC = (String) cboMaNCC.getSelectedItem();
-            if (tenNCC == null) {
-                JOptionPane.showMessageDialog(this, "Vui lòng chọn nhà cung cấp!", "Thông báo", JOptionPane.WARNING_MESSAGE);
-                return;
-            }
+            String tenNCC = (String) cboMaNCC.getSelectedItem();    
             sp.setMancc(nccMap.get(tenNCC)); 
             sp.setTensp(txtTenSP.getText());
             sp.setHang(txthang.getText());
@@ -450,6 +451,10 @@ public class SanPhamJFrame extends javax.swing.JFrame {
         // TODO add your handling code here:
         
     }//GEN-LAST:event_btnTimKiem2ActionPerformed
+
+    private void btnLamMoi2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLamMoi2ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnLamMoi2ActionPerformed
 
     /**
      * @param args the command line arguments
