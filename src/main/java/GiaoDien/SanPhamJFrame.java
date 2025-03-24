@@ -9,7 +9,9 @@ import DAO.SanPhamDAO;
 import Model.NhaCungCap;
 import Model.SanPham;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
@@ -19,38 +21,47 @@ import javax.swing.table.DefaultTableModel;
  * @author admin
  */
 public class SanPhamJFrame extends javax.swing.JFrame {
+
     DefaultTableModel tbModel;
-    
+    private Map<String, String> nccMap;
+
     /**
      * Creates new form SanPhamJDialogg
      */
     public SanPhamJFrame() {
         initComponents();
+        nccMap = new HashMap<>();
         init();
         loadComBoBox();
         loadData();
     }
-    public void init(){
+
+    public void init() {
         tbModel = new DefaultTableModel();
-        tbModel.setColumnIdentifiers(new String[]{"Mã sản phẩm","Mã nhà cung cấp","Tên sản phẩm","Giá","Số lượng tồn kho","Hãng","Mô tả"});
+        tbModel.setColumnIdentifiers(new String[]{"MaSP","MaNCC","TenSP","Hang","Gia","SoLuongTonKho","MoTa"});
         tblBang.setModel(tbModel);
     }
-    public void loadComBoBox(){
+
+    public void loadComBoBox() {
         SanPhamDAO dao = new SanPhamDAO();
-    ArrayList<NhaCungCap> list = dao.getcboMaNCC();
-    cboMaNCC.removeAllItems();
-    for (NhaCungCap ncc : list) {
-        cboMaNCC.addItem(ncc.getTenNCC());
+        nccMap = new HashMap<>(); // Khởi tạo HashMap
+        ArrayList<NhaCungCap> list = dao.getcboMaNCC();
+        cboMaNCC.removeAllItems();
+        for (NhaCungCap ncc : list) {
+            nccMap.put(ncc.getTenNCC(), ncc.getMaNCC()); // Lưu ánh xạ
+            cboMaNCC.addItem(ncc.getTenNCC()); // Hiển thị tên
+        }
     }
-    }
-    public void loadData(){
+
+    public void loadData() {
         tbModel.setNumRows(0);
         SanPhamDAO dao = new SanPhamDAO();
         List<SanPham> list = dao.FindAll();
         for (SanPham sp : list) {
-            tbModel.addRow(new Object[]{sp.getMasp(),sp.getMancc(),sp.getTensp(),sp.getGia(),sp.getGia(),sp.getSoluongtonkho(),sp.getHang(),sp.getMota()});
+            tbModel.addRow(new Object[]{sp.getMasp(), sp.getMancc(), sp.getTensp(), sp.getHang(), sp.getGia(), sp.getSoluongtonkho(), sp.getMota()});
         }
     }
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -189,13 +200,13 @@ public class SanPhamJFrame extends javax.swing.JFrame {
 
         tblBang.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {"SP01", "DELL G15 5525", "NCC01", "200000", "2", "Dell", "God"},
+                {null, null, null, null, null, null, null},
                 {null, null, null, null, null, null, null},
                 {null, null, null, null, null, null, null},
                 {null, null, null, null, null, null, null}
             },
             new String [] {
-                "Mã sản phẩm", "Tên sản phẩm", "Mã nhà cung cấp", "Giá", "Số lượng tồn kho", "Hãng", "Mô tả"
+                "Title 1", "Title 2", "Title 3", "Title 4", "Title 5", "Title 6", "Title 7"
             }
         ));
         jScrollPane1.setViewportView(tblBang);
@@ -311,55 +322,64 @@ public class SanPhamJFrame extends javax.swing.JFrame {
 
     private void btnThem2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnThem2ActionPerformed
         // TODO add your handling code here:
-         try {
-            SanPhamDAO dao= new SanPhamDAO();
+        try {
+            SanPhamDAO dao = new SanPhamDAO();
             SanPham sp = new SanPham();
             sp.setMasp(txtMaSP.getText());
-            sp.setMancc(String.valueOf(cboMaNCC.getSelectedItem()));
+            String tenNCC = (String) cboMaNCC.getSelectedItem();
+            if (tenNCC == null) {
+                JOptionPane.showMessageDialog(this, "Vui lòng chọn nhà cung cấp!", "Thông báo", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+            sp.setMancc(nccMap.get(tenNCC)); 
             sp.setTensp(txtTenSP.getText());
             sp.setHang(txthang.getText());
             sp.setGia(Float.parseFloat(txtgia.getText()));
             sp.setSoluongtonkho(Integer.parseInt(txtSoLuongTonKho.getText()));
             sp.setMota(txtMoTa.getText());
 
-            int chon=JOptionPane.showConfirmDialog(this, "Bạn có muốn thêm sản phẩm","Thông báo",JOptionPane.YES_NO_OPTION);
-            if(chon==JOptionPane.YES_OPTION){
-                if(dao.insert(sp)){
-                    JOptionPane.showMessageDialog(this, "Thêm sản phẩm thành công","Thông báo",JOptionPane.INFORMATION_MESSAGE);
+            int chon = JOptionPane.showConfirmDialog(this, "Bạn có muốn thêm sản phẩm?", "Thông báo", JOptionPane.YES_NO_OPTION);
+            if (chon == JOptionPane.YES_OPTION) {
+                if (dao.insert(sp)) {
+                    JOptionPane.showMessageDialog(this, "Thêm sản phẩm thành công", "Thông báo", JOptionPane.INFORMATION_MESSAGE);
                     loadData();
-                }else{
-                    JOptionPane.showMessageDialog(this, "Thêm sản phẩm cấp thất bại","Thông báo",JOptionPane.ERROR_MESSAGE);
+                } else {
+                    JOptionPane.showMessageDialog(this, "Thêm sản phẩm thất bại", "Thông báo", JOptionPane.ERROR_MESSAGE);
                 }
             }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "Giá hoặc số lượng tồn kho phải là số!", "Lỗi", JOptionPane.ERROR_MESSAGE);
     }//GEN-LAST:event_btnThem2ActionPerformed
-
+    }
     private void btnCapNhap2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCapNhap2ActionPerformed
         // TODO add your handling code here:
-        try {
-            SanPhamDAO dao= new SanPhamDAO();
+       try {
+            SanPhamDAO dao = new SanPhamDAO();
             SanPham sp = new SanPham();
             sp.setMasp(txtMaSP.getText());
-            sp.setMancc(String.valueOf(cboMaNCC.getSelectedItem()));
+            String tenNCC = (String) cboMaNCC.getSelectedItem();
+            if (tenNCC == null) {
+                JOptionPane.showMessageDialog(this, "Vui lòng chọn nhà cung cấp!", "Thông báo", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+            sp.setMancc(nccMap.get(tenNCC)); // Lấy MaNCC từ HashMap
             sp.setTensp(txtTenSP.getText());
             sp.setHang(txthang.getText());
             sp.setGia(Float.parseFloat(txtgia.getText()));
             sp.setSoluongtonkho(Integer.parseInt(txtSoLuongTonKho.getText()));
             sp.setMota(txtMoTa.getText());
 
-            int chon=JOptionPane.showConfirmDialog(this, "Bạn có muốn thêm sản phẩm","Thông báo",JOptionPane.YES_NO_OPTION);
-            if(chon==JOptionPane.YES_OPTION){
-                if(dao.update(sp)){
-                    JOptionPane.showMessageDialog(this, "Thêm sản phẩm thành công","Thông báo",JOptionPane.INFORMATION_MESSAGE);
+            int chon = JOptionPane.showConfirmDialog(this, "Bạn có muốn sửa sản phẩm?", "Thông báo", JOptionPane.YES_NO_OPTION);
+            if (chon == JOptionPane.YES_OPTION) {
+                if (dao.update(sp)) {
+                    JOptionPane.showMessageDialog(this, "Sửa sản phẩm thành công", "Thông báo", JOptionPane.INFORMATION_MESSAGE);
                     loadData();
-                }else{
-                    JOptionPane.showMessageDialog(this, "Thêm sản phẩm cấp thất bại","Thông báo",JOptionPane.ERROR_MESSAGE);
+                } else {
+                    JOptionPane.showMessageDialog(this, "Sửa sản phẩm thất bại", "Thông báo", JOptionPane.ERROR_MESSAGE);
                 }
             }
-        } catch (Exception e) {
-            e.printStackTrace();
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "Giá hoặc số lượng tồn kho phải là số!", "Lỗi", JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_btnCapNhap2ActionPerformed
 

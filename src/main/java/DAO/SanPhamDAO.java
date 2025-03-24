@@ -17,6 +17,7 @@ import java.util.List;
  * @author admin
  */
 public class SanPhamDAO {
+   
     public boolean insert(SanPham sp){
         String sql="Insert into SANPHAM (MaSP,MaNCC,TenSP,Hang,Gia,SoLuongTonKho,MoTa)"
                 + "values(?,?,?,?,?,?,?)";
