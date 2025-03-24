@@ -75,17 +75,19 @@ public class DonHangJFrame extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
+        jTextField1.setText("DH01");
+
         jLabel3.setText("Mã nhân viên");
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
+                {"DH01", "NV01", "KH01", "20/3/2025", "200000"},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null}
             },
             new String [] {
-                "Title 1", "Title 2", "Title 3", "Title 4"
+                "Mã đơn hàng", "Mã nhân viên", "Mã khách hàng", "Ngày tạo", "Tổng tiền"
             }
         ));
         jScrollPane1.setViewportView(jTable1);
@@ -94,7 +96,7 @@ public class DonHangJFrame extends javax.swing.JFrame {
 
         jLabel1.setText("Tìm kiếm");
 
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "NV01" }));
 
         jPanel3.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
 
@@ -143,12 +145,15 @@ public class DonHangJFrame extends javax.swing.JFrame {
                 .addContainerGap(10, Short.MAX_VALUE))
         );
 
-        jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "KH01" }));
 
         jLabel6.setText("Ngày tạo");
 
         jLabel7.setText("Tổng tiền");
 
+        jTextField3.setText("20/3/2025");
+
+        jTextField4.setText("200000");
         jTextField4.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jTextField4ActionPerformed(evt);
@@ -252,13 +257,13 @@ public class DonHangJFrame extends javax.swing.JFrame {
 
         jTable2.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
+                {"DHCT01", "DH01", "SP01", "1", "200000"},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null}
             },
             new String [] {
-                "Title 1", "Title 2", "Title 3", "Title 4"
+                "Mã đơn hàng chi tiết", "Mã đơn hàng", "Mã sản phẩm", "Số lượng", "Thành tiền"
             }
         ));
         jScrollPane2.setViewportView(jTable2);
@@ -267,11 +272,17 @@ public class DonHangJFrame extends javax.swing.JFrame {
         jLabel12.setText("ĐƠN HÀNG CHI TIẾT");
         jPanel5.add(jLabel12);
 
-        jComboBox3.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        jTextField2.setText("DHCT01");
 
-        jComboBox4.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        jComboBox3.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "DH01" }));
+
+        jComboBox4.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "SP01" }));
+
+        jTextField6.setText("1");
 
         jLabel13.setText("Tìm kiếm");
+
+        jTextField7.setText("200000");
 
         jButton10.setText("Tìm kiếm");
 

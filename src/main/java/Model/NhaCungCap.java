@@ -11,6 +11,11 @@ package Model;
 public class NhaCungCap {
     private String MaNCC,TenNCC,SDT,Email,DiaChi;
 
+    @Override
+    public String toString() {
+        return TenNCC;
+    }
+
     public NhaCungCap() {
     }
 
