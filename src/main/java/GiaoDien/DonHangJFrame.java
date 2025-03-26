@@ -24,11 +24,15 @@ public class DonHangJFrame extends javax.swing.JFrame {
      */
     public DonHangJFrame() {
         initComponents();
+        initTable();
+        loadData();
+        loadMaNV();
+        loadMaKH();
     }
     
     public void initTable(){
         tbModel=new DefaultTableModel();
-        tbModel.setColumnIdentifiers(new String[]{"Mã đơn hàng, Mã nhân viên, Mã khách hàng, Ngày tạo, Tổng tiền"});
+        tbModel.setColumnIdentifiers(new String[]{"Mã đơn hàng", "Mã nhân viên", "Mã khách hàng", "Ngày tạo", "Tổng tiền"});
         tblDonHang.setModel(tbModel);
     }
     
@@ -38,6 +42,24 @@ public class DonHangJFrame extends javax.swing.JFrame {
         List<DonHang> list=dao.FindAll();
         for (DonHang donHang : list) {
             tbModel.addRow(new Object[]{donHang.getMaDH(), donHang.getMaNV(), donHang.getMaKH(), donHang.getNgayTao(), donHang.getTongTien()});
+        }
+    }
+    
+    public void loadMaNV(){
+        DonHangDAO dao = new DonHangDAO();
+        List<String> listMaNV = dao.getMaNV();
+        cboMaNV.removeAllItems();
+        for (String mancc : listMaNV) {
+            cboMaNV.addItem(mancc);
+        }
+    }
+    
+    public void loadMaKH(){
+        DonHangDAO dao = new DonHangDAO();
+        List<String> listMaKH = dao.getMaKH();
+        cboMaKH.removeAllItems();
+        for (String mancc : listMaKH) {
+            cboMaKH.addItem(mancc);
         }
     }
 
@@ -105,13 +127,13 @@ public class DonHangJFrame extends javax.swing.JFrame {
 
         tblDonHang.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {"DH01", "NV01", "KH01", "20/3/2025", "200000"},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null}
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
             },
             new String [] {
-                "Mã đơn hàng", "Mã nhân viên", "Mã khách hàng", "Ngày tạo", "Tổng tiền"
+                "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
         jScrollPane1.setViewportView(tblDonHang);
@@ -119,8 +141,6 @@ public class DonHangJFrame extends javax.swing.JFrame {
         jLabel5.setText("Mã khách hàng");
 
         jLabel1.setText("Tìm kiếm");
-
-        cboMaNV.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "NV01" }));
 
         jPanel3.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
 
@@ -184,15 +204,10 @@ public class DonHangJFrame extends javax.swing.JFrame {
                 .addContainerGap(10, Short.MAX_VALUE))
         );
 
-        cboMaKH.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "KH01" }));
-
         jLabel6.setText("Ngày tạo");
 
         jLabel7.setText("Tổng tiền");
 
-        txtNgayTao.setText("20/3/2025");
-
-        txtTongTien.setText("200000");
         txtTongTien.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtTongTienActionPerformed(evt);
@@ -219,24 +234,22 @@ public class DonHangJFrame extends javax.swing.JFrame {
                         .addComponent(jLabel6, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(jLabel1))
+                .addGap(23, 23, 23)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(23, 23, 23)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(txtNgayTao)
+                            .addComponent(txtMaDH, javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(txtTongTien)
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(cboMaNV, javax.swing.GroupLayout.PREFERRED_SIZE, 255, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(cboMaKH, javax.swing.GroupLayout.PREFERRED_SIZE, 249, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(txtNgayTao)
-                                    .addComponent(txtMaDH, javax.swing.GroupLayout.Alignment.TRAILING))
-                                .addGap(53, 53, 53))
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addComponent(txtTimKiem, javax.swing.GroupLayout.PREFERRED_SIZE, 312, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                                    .addComponent(cboMaKH, javax.swing.GroupLayout.PREFERRED_SIZE, 249, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(0, 0, Short.MAX_VALUE)))
+                        .addGap(53, 53, 53))
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(18, 18, 18)
-                        .addComponent(txtTongTien)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)))
+                        .addComponent(txtTimKiem, javax.swing.GroupLayout.PREFERRED_SIZE, 312, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                 .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, 97, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(61, 61, 61))
             .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -443,7 +456,7 @@ public class DonHangJFrame extends javax.swing.JFrame {
             dh.setMaNV((String) cboMaNV.getSelectedItem());
             dh.setMaKH((String) cboMaKH.getSelectedItem());
             String ngayTao=txtNgayTao.getText();
-            DateFormat df=new SimpleDateFormat("yyyy-MM-dd");
+            DateFormat df=new SimpleDateFormat("dd-MM-yyyy");
             try {
                 java.util.Date utilDate= df.parse(ngayTao);
                 java.sql.Date sqlDate= new java.sql.Date(utilDate.getTime());

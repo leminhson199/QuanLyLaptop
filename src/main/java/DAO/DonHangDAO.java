@@ -5,6 +5,7 @@
 package DAO;
 
 import Model.DonHang;
+import Model.NhanVien;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -110,4 +111,39 @@ public class DonHangDAO {
         return null;
     }
     
+    public List<String> getMaNV(){
+        String sql="Select MaNV From NHANVIEN";
+        List<String> dsMaNV = new ArrayList<>();
+        try {
+            Connection conn=DataConnection.open();
+            PreparedStatement p= conn.prepareStatement(sql);
+            ResultSet rs = p.executeQuery();
+            while(rs.next()){
+                dsMaNV.add(rs.getString("MaNV"));
+            }
+            
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return dsMaNV;
+        
+    }
+    
+    public List<String> getMaKH(){
+        String sql="Select MaKH From KHACHHANG";
+        List<String> dsMaKH = new ArrayList<>();
+        try {
+            Connection conn=DataConnection.open();
+            PreparedStatement p= conn.prepareStatement(sql);
+            ResultSet rs = p.executeQuery();
+            while(rs.next()){
+                dsMaKH.add(rs.getString("MaKH"));
+            }
+            
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return dsMaKH;
+        
+    }
 }

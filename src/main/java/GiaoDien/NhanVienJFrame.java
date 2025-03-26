@@ -340,13 +340,13 @@ private  DefaultTableModel tblModel;
 
         Table.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {"NV01", "Nguyễn Đăng Khoa", "123", "khoadang@gmail.com", "0987456321", "Quản lý", "Nam"},
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null}
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
             },
             new String [] {
-                "Mã NV", "Tên NV", "Mật khẩu", "Email", "SDT", "Chức vụ", "Giới tính"
+                "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
         Table.addMouseListener(new java.awt.event.MouseAdapter() {

@@ -17,7 +17,7 @@ import java.util.List;
  */
 public class KhachHangDAO {
     public boolean insert(KhachHang kh){
-        String sql="Insert into KhachHang (MaKH,TenKH,Gmail,SDT,DiaChi)"
+        String sql="Insert into KHACHHANG (MaKH,TenKH,Email,SoDienThoai,DiaChi)"
                 + "values(?,?,?,?,?)";
         try {
             Connection conn=DataConnection.open();
@@ -36,7 +36,7 @@ public class KhachHangDAO {
     }
     
     public boolean update(KhachHang kh){
-        String sql="Update KhachHang set TenKH=?,Gmail=?,SDT=?,DiaChi=? where MaKH=? ";
+        String sql="Update KHACHHANG set TenKH=?,Email=?,SoDienThoai=?,DiaChi=? where MaKH=? ";
         try {
             Connection conn=DataConnection.open();
             PreparedStatement p = conn.prepareStatement(sql);
@@ -54,7 +54,7 @@ public class KhachHangDAO {
     }
     
     public boolean delete(KhachHang kh){
-        String sql="Delete KhachHang where MaKH=? ";
+        String sql="Delete KHACHHANG where MaKH=? ";
         try {
             Connection conn=DataConnection.open();
             PreparedStatement p = conn.prepareStatement(sql);
@@ -68,7 +68,7 @@ public class KhachHangDAO {
     }
     
     public List<KhachHang> FindAll(){
-        String sql="Select * from KhachHang";
+        String sql="Select * from KHACHHANG";
         try {
             Connection conn=DataConnection.open();
             PreparedStatement p = conn.prepareStatement(sql);
@@ -78,8 +78,8 @@ public class KhachHangDAO {
                 KhachHang kh = new KhachHang();
                 kh.setMaKH(rs.getString("MaKH"));
                 kh.setTenKH(rs.getString("TenKH"));
-                kh.setGmail(rs.getString("Gmail"));
-                kh.setSDT(rs.getString("SDT"));
+                kh.setGmail(rs.getString("Email"));
+                kh.setSDT(rs.getString("SoDienThoai"));
                 kh.setDiaChi(rs.getString("DiaChi"));
                 list.add(kh);
                 
@@ -92,7 +92,7 @@ public class KhachHangDAO {
     }
     
     public KhachHang FindId(String maKH){
-        String sql="Select * from KhachHang where MaKH=?";
+        String sql="Select * from KHACHHANG where MaKH=?";
         try {
             Connection conn=DataConnection.open();
             PreparedStatement p = conn.prepareStatement(sql);
@@ -102,8 +102,8 @@ public class KhachHangDAO {
                 KhachHang kh = new KhachHang();
                 kh.setMaKH(rs.getString("MaKH"));
                 kh.setTenKH(rs.getString("TenKH"));
-                kh.setGmail(rs.getString("Gmail"));
-                kh.setSDT(rs.getString("SDT"));
+                kh.setGmail(rs.getString("Email"));
+                kh.setSDT(rs.getString("SoDienThoai"));
                 kh.setDiaChi(rs.getString("DiaChi"));
                 return kh;
             }

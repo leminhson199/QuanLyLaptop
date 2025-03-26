@@ -21,6 +21,8 @@ DefaultTableModel tbModel;
      */
     public KhachHangJFrame() {
         initComponents();
+        init();
+        loadData();
     }
     public void init() {
         tbModel = new DefaultTableModel();
@@ -143,13 +145,13 @@ DefaultTableModel tbModel;
 
         tblBang.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {"KH01", "Long Vin", "longlong@gmail.com", "0945617853", "Hà Nội"},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null}
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
             },
             new String [] {
-                "Mã khách hàng", "Tên khách hàng", "Email", "Số điện thoại", "Địa chỉ"
+                "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
         tblBang.addMouseListener(new java.awt.event.MouseAdapter() {
