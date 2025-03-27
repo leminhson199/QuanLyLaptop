@@ -7,6 +7,7 @@ package GiaoDien;
 import DAO.DataConnection;
 import DAO.DonHangChiTietDAO;
 import DAO.DonHangDAO;
+import DAO.SanPhamDAO;
 import Model.DonHang;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -17,6 +18,7 @@ import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import Model.DonHangChiTiet;
+import Model.SanPham;
 
 /**
  *
@@ -26,6 +28,7 @@ public class DonHangJFrame extends javax.swing.JFrame {
 
     DefaultTableModel tbModel;
     DefaultTableModel tbModelCT;
+
     /**
      * Creates new form DonHangJFrame
      */
@@ -40,6 +43,7 @@ public class DonHangJFrame extends javax.swing.JFrame {
         loadMaSP();
     }
 ///LoadDATA DONHANG
+
     public void initTable() {
         tbModel = new DefaultTableModel();
         tbModel.setColumnIdentifiers(new String[]{"Mã đơn hàng", "Mã nhân viên", "Mã khách hàng", "Ngày tạo", "Tổng tiền"});
@@ -55,9 +59,10 @@ public class DonHangJFrame extends javax.swing.JFrame {
         }
     }
 ///LoadDATA DONHANGCHITIET
+
     public void initTableCT() {
         tbModelCT = new DefaultTableModel();
-        tbModelCT.setColumnIdentifiers(new String[]{"Mã đơn hàng chi tiết", "Mã đơn hàng", "Mã sản phẩm", "Số lượng", "Thành tiền"});
+        tbModelCT.setColumnIdentifiers(new String[]{"Mã đơn hàng chi tiết", "Mã đơn hàng", "Mã sản phẩm", "Số lượng", "Giá"});
         tblDonHangChiTiet.setModel(tbModelCT);
     }
 
@@ -66,7 +71,7 @@ public class DonHangJFrame extends javax.swing.JFrame {
         DonHangChiTietDAO dhct = new DonHangChiTietDAO();
         List<DonHangChiTiet> list = dhct.FindAll();
         for (DonHangChiTiet dh : list) {
-            tbModelCT.addRow(new Object[]{dh.getMaDonHangChiTiet(),dh.getMaDH(),dh.getMaSP(),dh.getSoLuong(),dh.getThanhTien()});
+            tbModelCT.addRow(new Object[]{dh.getMaDonHangChiTiet(), dh.getMaDH(), dh.getMaSP(), dh.getSoLuong(), dh.getThanhTien()});
         }
     }
 
@@ -120,8 +125,6 @@ public class DonHangJFrame extends javax.swing.JFrame {
         }
     }
     //FillToTableCT
-   
-    
 
     // Tính tổng thành tiền
     public float tinhTongThanhTien(String maDonHang) {
@@ -216,6 +219,11 @@ public class DonHangJFrame extends javax.swing.JFrame {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
+        tblDonHang.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tblDonHangMouseClicked(evt);
+            }
+        });
         jScrollPane1.setViewportView(tblDonHang);
 
         jLabel5.setText("Mã khách hàng");
@@ -416,6 +424,11 @@ public class DonHangJFrame extends javax.swing.JFrame {
 
         jButton7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/Edit.png"))); // NOI18N
         jButton7.setText("Sửa");
+        jButton7.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton7ActionPerformed(evt);
+            }
+        });
 
         jLabel9.setText("Mã sản phẩm");
 
@@ -442,6 +455,11 @@ public class DonHangJFrame extends javax.swing.JFrame {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
+        tblDonHangChiTiet.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tblDonHangChiTietMouseClicked(evt);
+            }
+        });
         jScrollPane2.setViewportView(tblDonHangChiTiet);
 
         jLabel12.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -630,6 +648,42 @@ public class DonHangJFrame extends javax.swing.JFrame {
 
     private void btnSuaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSuaActionPerformed
         // TODO add your handling code here:
+        if (txtMaDH.getText().equals("")) {
+            JOptionPane.showMessageDialog(this, "Vui lòng thêm mã đơn hàng");
+            return;
+        }
+        if (txtNgayTao.getText().equals("")) {
+            JOptionPane.showMessageDialog(this, "Vui lòng thêm ngày tạo");
+            return;
+        }
+        try {
+            DonHangDAO dao = new DonHangDAO();
+            DonHang dh = new DonHang();
+            dh.setMaDH(txtMaDH.getText());
+            dh.setMaNV((String) cboMaNV.getSelectedItem());
+            dh.setMaKH((String) cboMaKH.getSelectedItem());
+            String ngayTao = txtNgayTao.getText();
+            DateFormat df = new SimpleDateFormat("dd-MM-yyyy");
+            try {
+                java.util.Date utilDate = df.parse(ngayTao);
+                java.sql.Date sqlDate = new java.sql.Date(utilDate.getTime());
+                dh.setNgayTao(sqlDate);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+            dh.setTongTien(Float.parseFloat(txtTongTien.getText()));
+            int chon = JOptionPane.showConfirmDialog(this, "Bạn có muốn sửa đơn hàng?", "Thông báo", JOptionPane.YES_NO_OPTION);
+            if (chon == JOptionPane.YES_OPTION) {
+                if (dao.update(dh)) {
+                    JOptionPane.showMessageDialog(this, "Sửa đơn hàng thành công", "Thông báo", JOptionPane.INFORMATION_MESSAGE);
+                    loadData();
+                } else {
+                    JOptionPane.showMessageDialog(this, "Sửa     đơn hàng thất bại", "Thông báo", JOptionPane.INFORMATION_MESSAGE);
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }//GEN-LAST:event_btnSuaActionPerformed
 
     private void btnAddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddActionPerformed
@@ -650,27 +704,27 @@ public class DonHangJFrame extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Moi nhap thanh tien");
             return;
         }
-        DonHangChiTiet dhct=new DonHangChiTiet(this, true);
+        DonHangChiTiet dhct = new DonHangChiTiet(this, true);
         dhct.setMaDonHangChiTiet(txtdhct.getText());
         dhct.setMaDH(txtMaDH.getText());
         dhct.setMaSP((String) cboMaSP.getSelectedItem());
         dhct.setSoLuong(Integer.parseInt(txtSoLuong.getText()));
         dhct.setThanhTien(Float.parseFloat(txtThanhtien.getText()));
-        int chon=JOptionPane.showConfirmDialog(this, "Ban co muon them khong");
-        if (chon==JOptionPane.YES_OPTION) {
+        int chon = JOptionPane.showConfirmDialog(this, "Ban co muon them khong");
+        if (chon == JOptionPane.YES_OPTION) {
             try {
-                DonHangChiTietDAO dao=new DonHangChiTietDAO();
+                DonHangChiTietDAO dao = new DonHangChiTietDAO();
                 if (dao.insert(dhct)) {
                     JOptionPane.showMessageDialog(this, "Them thanh cong");
                     loadDataCT();
-                }else{
+                } else {
                     JOptionPane.showMessageDialog(this, "Them that bai");
                 }
             } catch (Exception e) {
                 e.printStackTrace();
             }
         }
-        
+
     }//GEN-LAST:event_btnAddActionPerformed
 
     private void btnCapNhatTongTienActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCapNhatTongTienActionPerformed
@@ -685,14 +739,14 @@ public class DonHangJFrame extends javax.swing.JFrame {
     private void cboMaSPActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cboMaSPActionPerformed
         // TODO add your handling code here:
         String maSP = (String) cboMaSP.getSelectedItem();
-    if (maSP != null && !maSP.isEmpty()) {
-        DonHangChiTietDAO dao = new DonHangChiTietDAO();
-        float Gia = dao.getDonGiaBySP(maSP);
-        txtThanhtien.setText(String.valueOf(Gia)); // Hiển thị đơn giá vào txtThanhtien
-        
-    } else {
-        txtThanhtien.setText(""); // Nếu không có mã sản phẩm, xóa txtThanhtien
-    }
+        if (maSP != null && !maSP.isEmpty()) {
+            DonHangChiTietDAO dao = new DonHangChiTietDAO();
+            float Gia = dao.getDonGiaBySP(maSP);
+            txtThanhtien.setText(String.valueOf(Gia)); // Hiển thị đơn giá vào txtThanhtien
+
+        } else {
+            txtThanhtien.setText(""); // Nếu không có mã sản phẩm, xóa txtThanhtien
+        }
     }//GEN-LAST:event_cboMaSPActionPerformed
 
     private void cboMaNVActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cboMaNVActionPerformed
@@ -702,6 +756,76 @@ public class DonHangJFrame extends javax.swing.JFrame {
     private void jButton9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton9ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton9ActionPerformed
+
+    private void jButton7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton7ActionPerformed
+        // TODO add your handling code here:
+        if (txtdhct.getText().equals("")) {
+            JOptionPane.showMessageDialog(this, "Moi nhap ma don hang chi tiet");
+            return;
+        }
+        if (txtMaDonHang.getText().equals("")) {
+            JOptionPane.showMessageDialog(this, "Moi nhap ma don hang");
+            return;
+        }
+        if (txtSoLuong.getText().equals("")) {
+            JOptionPane.showMessageDialog(this, "Moi nhap so luong");
+            return;
+        }
+        if (txtThanhtien.getText().equals("")) {
+            JOptionPane.showMessageDialog(this, "Moi nhap thanh tien");
+            return;
+        }
+        DonHangChiTiet dhct = new DonHangChiTiet(this, true);
+        dhct.setMaDonHangChiTiet(txtdhct.getText());
+        dhct.setMaDH(txtMaDH.getText());
+        dhct.setMaSP((String) cboMaSP.getSelectedItem());
+        dhct.setSoLuong(Integer.parseInt(txtSoLuong.getText()));
+        dhct.setThanhTien(Float.parseFloat(txtThanhtien.getText()));
+        int chon = JOptionPane.showConfirmDialog(this, "Ban co muon sua khong");
+        if (chon == JOptionPane.YES_OPTION) {
+            try {
+                DonHangChiTietDAO dao = new DonHangChiTietDAO();
+                if (dao.update(dhct)) {
+                    JOptionPane.showMessageDialog(this, "Sua thanh cong");
+                    loadDataCT();
+                } else {
+                    JOptionPane.showMessageDialog(this, "Sua that bai");
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+    }//GEN-LAST:event_jButton7ActionPerformed
+
+    private void tblDonHangMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblDonHangMouseClicked
+        // TODO add your handling code here:
+        int row = tblDonHang.getSelectedRow();
+        if (row >= 0) {
+            String ma = (String) tblDonHang.getValueAt(row, 0);
+            DonHangDAO dao = new DonHangDAO();
+            DonHang dh = dao.FindId(ma);
+            txtMaDH.setText(dh.getMaDH());
+            cboMaNV.setSelectedItem(String.valueOf(dh.getMaNV()));
+            cboMaKH.setSelectedItem(String.valueOf(dh.getMaKH()));
+            txtNgayTao.setText(String.valueOf(dh.getNgayTao()));
+            txtTongTien.setText(String.valueOf(dh.getTongTien()));
+        }
+    }//GEN-LAST:event_tblDonHangMouseClicked
+
+    private void tblDonHangChiTietMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblDonHangChiTietMouseClicked
+        // TODO add your handling code here:
+        int row = tblDonHangChiTiet.getSelectedRow();
+        if (row >= 0) {
+            String ma = (String) tblDonHangChiTiet.getValueAt(row, 0);
+            DonHangChiTietDAO dao = new DonHangChiTietDAO();
+            DonHangChiTiet dh = dao.FindId(ma);
+            txtdhct.setText(dh.getMaDonHangChiTiet());
+            txtMaDonHang.setText(dh.getMaDH());
+            cboMaSP.setSelectedItem(String.valueOf(dh.getMaSP()));
+            txtSoLuong.setText(String.valueOf(dh.getSoLuong()));
+            txtThanhtien.setText(String.valueOf(dh.getThanhTien()));
+        }
+    }//GEN-LAST:event_tblDonHangChiTietMouseClicked
 
     /**
      * @param args the command line arguments

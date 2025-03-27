@@ -93,4 +93,42 @@ public class DonHangChiTietDAO {
         }
         return Gia;
     }
+    public boolean update(DonHangChiTiet dhct){
+        String sql="UPDATE DONHANGCHITIET set MaDH=?,MaSP=?,SoLuong=?,ThanhTien=? where MaDonHangChiTiet=?";
+        try {
+            Connection con=DataConnection.open();
+            PreparedStatement preStm= con.prepareStatement(sql);           
+            preStm.setString(1, dhct.getMaDH());
+            preStm.setString(2, dhct.getMaSP());
+            preStm.setInt(3, dhct.getSoLuong());
+            preStm.setFloat(4, dhct.getThanhTien());
+            preStm.setString(5, dhct.getMaDonHangChiTiet());
+            return preStm.executeUpdate()>0;
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return false;
+    }
+    public DonHangChiTiet FindId(String maDHCT){
+        String sql="Select * from DONHANGCHITIET where MaDonHangChiTiet=?";
+        try {
+            Connection conn=DataConnection.open();
+            PreparedStatement ps= conn.prepareCall(sql);
+            ps.setString(1, maDHCT);
+            ResultSet rs= ps.executeQuery();
+            if(rs.next()){
+                DonHangChiTiet dh=new DonHangChiTiet(sql, sql, sql, 0, 0);
+                dh.setMaDonHangChiTiet(rs.getString("MaDonHangChiTiet"));
+                dh.setMaDH(rs.getString("MaDH"));
+                dh.setMaSP(rs.getString("MaSP"));
+                dh.setSoLuong(rs.getInt("SoLuong"));
+                dh.setThanhTien(rs.getFloat("ThanhTien"));
+                return dh;
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
 }
