@@ -4,9 +4,14 @@
  */
 package DAO;
 
+
+import Model.DonHang;
+import Model.DonHangChiTiet;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.util.ArrayList;
+import java.util.List;
 import javax.swing.table.DefaultTableModel;
 
 /**
@@ -14,20 +19,78 @@ import javax.swing.table.DefaultTableModel;
  * @author Admin
  */
 public class DonHangChiTietDAO {
-    //Tải dữ liệu từ bảng Đơn hàng chi tiết vào JTable
-    public void loadTableData(String maDonHang){
-        String sql= "Select * from DONHANGCHITIET where MaDH=?";
+    public boolean insert(DonHangChiTiet dhct){
+        String sql="INSERT INTO DONHANGCHITIET values"
+                + "(?,?,?,?,?)";
+        try {
+            Connection con=DataConnection.open();
+            PreparedStatement preStm= con.prepareStatement(sql);
+            preStm.setString(1, dhct.getMaDonHangChiTiet());
+            preStm.setString(2, dhct.getMaDH());
+            preStm.setString(3, dhct.getMaSP());
+            preStm.setInt(4, dhct.getSoLuong());
+            preStm.setFloat(5, dhct.getThanhTien());
+            return preStm.executeUpdate()>0;
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return false;
+    }
+   
+    public List<String> getMaSP(){
+        String sql="Select MaSP From SANPHAM";
+        List<String> dsMaSP = new ArrayList<>();
         try {
             Connection conn=DataConnection.open();
-            PreparedStatement ps= conn.prepareStatement(sql);
-            ps.setString(1, maDonHang);
+            PreparedStatement p= conn.prepareStatement(sql);
+            ResultSet rs = p.executeQuery();
+            while(rs.next()){
+                dsMaSP.add(rs.getString("MaSP"));
+            }
+            
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return dsMaSP;
+        
+    }
+    public List<DonHangChiTiet> FindAll(){
+        String sql= "select * from DONHANGCHITIET";
+        try {
+            Connection conn=DataConnection.open();
+            PreparedStatement ps= conn.prepareCall(sql);
+            List<DonHangChiTiet> list =new ArrayList<>();
             ResultSet rs= ps.executeQuery();
             while(rs.next()){
-                
+                DonHangChiTiet dh=new DonHangChiTiet(sql, sql, sql, 0, 0);
+                dh.setMaDonHangChiTiet(rs.getString("MaDonHangChiTiet"));
+                dh.setMaDH(rs.getString("MaDH"));
+                dh.setMaSP(rs.getString("MaSP"));
+                dh.setSoLuong(rs.getInt("SoLuong"));
+                dh.setThanhTien(rs.getFloat("ThanhTien"));
+                list.add(dh);
             }
+            return list;
         } catch (Exception e) {
+            e.printStackTrace();
         }
+        return null;
     }
-    
-    
+    public float getDonGiaBySP(String MaSP){
+        float Gia=0;
+        String sql="SELECT Gia from SANPHAM where MaSP=?";
+        try {
+            Connection con=DataConnection.open();
+            PreparedStatement preStm=con.prepareStatement(sql);
+            preStm.setString(1, MaSP);
+            ResultSet rs = preStm.executeQuery();
+            if (rs.next()) {
+                Gia = rs.getFloat("Gia");
+            }
+            
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return Gia;
+    }
 }

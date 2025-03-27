@@ -5,6 +5,7 @@
 package GiaoDien;
 
 import DAO.DataConnection;
+import DAO.DonHangChiTietDAO;
 import DAO.DonHangDAO;
 import Model.DonHang;
 import java.sql.Connection;
@@ -15,6 +16,7 @@ import java.text.SimpleDateFormat;
 import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
+import Model.DonHangChiTiet;
 
 /**
  *
@@ -23,18 +25,21 @@ import javax.swing.table.DefaultTableModel;
 public class DonHangJFrame extends javax.swing.JFrame {
 
     DefaultTableModel tbModel;
-
+    DefaultTableModel tbModelCT;
     /**
      * Creates new form DonHangJFrame
      */
     public DonHangJFrame() {
         initComponents();
         initTable();
+        initTableCT();
         loadData();
+        loadDataCT();
         loadMaNV();
         loadMaKH();
+        loadMaSP();
     }
-
+///LoadDATA DONHANG
     public void initTable() {
         tbModel = new DefaultTableModel();
         tbModel.setColumnIdentifiers(new String[]{"Mã đơn hàng", "Mã nhân viên", "Mã khách hàng", "Ngày tạo", "Tổng tiền"});
@@ -49,6 +54,21 @@ public class DonHangJFrame extends javax.swing.JFrame {
             tbModel.addRow(new Object[]{donHang.getMaDH(), donHang.getMaNV(), donHang.getMaKH(), donHang.getNgayTao(), donHang.getTongTien()});
         }
     }
+///LoadDATA DONHANGCHITIET
+    public void initTableCT() {
+        tbModelCT = new DefaultTableModel();
+        tbModelCT.setColumnIdentifiers(new String[]{"Mã đơn hàng chi tiết", "Mã đơn hàng", "Mã sản phẩm", "Số lượng", "Thành tiền"});
+        tblDonHangChiTiet.setModel(tbModelCT);
+    }
+
+    public void loadDataCT() {
+        tbModelCT.setNumRows(0);
+        DonHangChiTietDAO dhct = new DonHangChiTietDAO();
+        List<DonHangChiTiet> list = dhct.FindAll();
+        for (DonHangChiTiet dh : list) {
+            tbModelCT.addRow(new Object[]{dh.getMaDonHangChiTiet(),dh.getMaDH(),dh.getMaSP(),dh.getSoLuong(),dh.getThanhTien()});
+        }
+    }
 
     public void loadMaNV() {
         DonHangDAO dao = new DonHangDAO();
@@ -56,6 +76,15 @@ public class DonHangJFrame extends javax.swing.JFrame {
         cboMaNV.removeAllItems();
         for (String mancc : listMaNV) {
             cboMaNV.addItem(mancc);
+        }
+    }
+
+    public void loadMaSP() {
+        DonHangChiTietDAO dao = new DonHangChiTietDAO();
+        List<String> listMaSP = dao.getMaSP();
+        cboMaSP.removeAllItems();
+        for (String mansp : listMaSP) {
+            cboMaSP.addItem(mansp);
         }
     }
 
@@ -88,28 +117,29 @@ public class DonHangJFrame extends javax.swing.JFrame {
             }
         } catch (Exception e) {
             e.printStackTrace();
-        }     
+        }
     }
+    //FillToTableCT
+   
     
+
     // Tính tổng thành tiền
-    public float tinhTongThanhTien(String maDonHang){
-        float tongThanhTien=0;
-        String sql="Select sum(ThanhTien) as TongThanhTien from DONHANGCHITIET where MaDH=?";
+    public float tinhTongThanhTien(String maDonHang) {
+        float tongThanhTien = 0;
+        String sql = "Select (SoLuong*ThanhTien) as TongThanhTien from DONHANGCHITIET where MaDH=?";
         try {
             Connection conn = DataConnection.open();
             PreparedStatement ps = conn.prepareStatement(sql);
             ps.setString(1, maDonHang);
-            ResultSet rs= ps.executeQuery();
-            if(rs.next()){
-                tongThanhTien= rs.getFloat("TongThanhTien");
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                tongThanhTien = rs.getFloat("TongThanhTien");
             }
         } catch (Exception e) {
             e.printStackTrace();
         }
         return tongThanhTien;
     }
-    
-    
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -158,11 +188,11 @@ public class DonHangJFrame extends javax.swing.JFrame {
         tblDonHangChiTiet = new javax.swing.JTable();
         jPanel5 = new javax.swing.JPanel();
         jLabel12 = new javax.swing.JLabel();
-        jTextField2 = new javax.swing.JTextField();
+        txtdhct = new javax.swing.JTextField();
         cboMaSP = new javax.swing.JComboBox<>();
         txtSoLuong = new javax.swing.JTextField();
         jLabel13 = new javax.swing.JLabel();
-        jTextField7 = new javax.swing.JTextField();
+        txtThanhtien = new javax.swing.JTextField();
         jTextField8 = new javax.swing.JTextField();
         jButton10 = new javax.swing.JButton();
         jLabel14 = new javax.swing.JLabel();
@@ -191,6 +221,12 @@ public class DonHangJFrame extends javax.swing.JFrame {
         jLabel5.setText("Mã khách hàng");
 
         jLabel1.setText("Tìm kiếm");
+
+        cboMaNV.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cboMaNVActionPerformed(evt);
+            }
+        });
 
         jPanel3.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
 
@@ -390,18 +426,20 @@ public class DonHangJFrame extends javax.swing.JFrame {
 
         jButton9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/Refresh.png"))); // NOI18N
         jButton9.setText("Làm mới");
+        jButton9.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton9ActionPerformed(evt);
+            }
+        });
 
-        jLabel11.setText("Thành tiền");
+        jLabel11.setText("Giá");
 
         tblDonHangChiTiet.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {"DHCT01", "DH01", "SP01", "1", "200000"},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null}
+
             },
             new String [] {
-                "Mã đơn hàng chi tiết", "Mã đơn hàng", "Mã sản phẩm", "Số lượng", "Thành tiền"
+                "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
         jScrollPane2.setViewportView(tblDonHangChiTiet);
@@ -410,18 +448,17 @@ public class DonHangJFrame extends javax.swing.JFrame {
         jLabel12.setText("ĐƠN HÀNG CHI TIẾT");
         jPanel5.add(jLabel12);
 
-        jTextField2.setText("DHCT01");
-
-        cboMaSP.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "SP01" }));
-
-        txtSoLuong.setText("1");
+        cboMaSP.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cboMaSPActionPerformed(evt);
+            }
+        });
 
         jLabel13.setText("Tìm kiếm");
 
-        jTextField7.setText("200000");
-        jTextField7.addActionListener(new java.awt.event.ActionListener() {
+        txtThanhtien.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jTextField7ActionPerformed(evt);
+                txtThanhtienActionPerformed(evt);
             }
         });
 
@@ -446,10 +483,10 @@ public class DonHangJFrame extends javax.swing.JFrame {
                     .addComponent(jLabel11))
                 .addGap(39, 39, 39)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jTextField2)
+                    .addComponent(txtdhct)
                     .addComponent(jTextField8)
                     .addComponent(txtSoLuong)
-                    .addComponent(jTextField7, javax.swing.GroupLayout.DEFAULT_SIZE, 264, Short.MAX_VALUE)
+                    .addComponent(txtThanhtien, javax.swing.GroupLayout.DEFAULT_SIZE, 264, Short.MAX_VALUE)
                     .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                         .addComponent(txtMaDonHang, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addComponent(cboMaSP, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
@@ -475,7 +512,7 @@ public class DonHangJFrame extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel14)
-                    .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtdhct, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnAdd))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -495,7 +532,7 @@ public class DonHangJFrame extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel11)
-                    .addComponent(jTextField7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtThanhtien, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(34, 34, 34)
                 .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(40, 40, 40))
@@ -520,10 +557,10 @@ public class DonHangJFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_txtTongTienActionPerformed
 
     //Cập nhật tổng tiền
-    private void capNhatTongTien(){
-        String maDonHang= txtMaDH.getText();
-        DonHangChiTiet chiTietForm= new DonHangChiTiet(this, true);
-        float tongTien= tinhTongThanhTien(maDonHang);
+    private void capNhatTongTien() {
+        String maDonHang = txtMaDH.getText();
+        DonHangChiTiet chiTietForm = new DonHangChiTiet(this, true);
+        float tongTien = tinhTongThanhTien(maDonHang);
         txtTongTien.setText(String.valueOf(tongTien));
     }
     private void btnThemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnThemActionPerformed
@@ -597,46 +634,43 @@ public class DonHangJFrame extends javax.swing.JFrame {
 
     private void btnAddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddActionPerformed
         // TODO add your handling code here:
-        String maDonHang= txtMaDH.getText();
-        String maSanPham= (String) cboMaSP.getSelectedItem();
-        int soLuong= Integer.parseInt(txtSoLuong.getText());
-        
-        //Lấy đơn giá từ bảng sản phẩm
-        float donGia=0;
-        float thanhTien=0;
-        String sql="Select Gia from SANPHAM where MaSP=?";
-        try {
-            Connection conn= DataConnection.open();
-            PreparedStatement ps= conn.prepareStatement(sql);
-            ps.setString(1, maSanPham);
-            ResultSet rs= ps.executeQuery();
-            if(rs.next()){
-                donGia=rs.getFloat("Gia");
+        if (txtdhct.getText().equals("")) {
+            JOptionPane.showMessageDialog(this, "Moi nhap ma don hang chi tiet");
+            return;
+        }
+        if (txtMaDonHang.getText().equals("")) {
+            JOptionPane.showMessageDialog(this, "Moi nhap ma don hang");
+            return;
+        }
+        if (txtSoLuong.getText().equals("")) {
+            JOptionPane.showMessageDialog(this, "Moi nhap so luong");
+            return;
+        }
+        if (txtThanhtien.getText().equals("")) {
+            JOptionPane.showMessageDialog(this, "Moi nhap thanh tien");
+            return;
+        }
+        DonHangChiTiet dhct=new DonHangChiTiet(this, true);
+        dhct.setMaDonHangChiTiet(txtdhct.getText());
+        dhct.setMaDH(txtMaDH.getText());
+        dhct.setMaSP((String) cboMaSP.getSelectedItem());
+        dhct.setSoLuong(Integer.parseInt(txtSoLuong.getText()));
+        dhct.setThanhTien(Float.parseFloat(txtThanhtien.getText()));
+        int chon=JOptionPane.showConfirmDialog(this, "Ban co muon them khong");
+        if (chon==JOptionPane.YES_OPTION) {
+            try {
+                DonHangChiTietDAO dao=new DonHangChiTietDAO();
+                if (dao.insert(dhct)) {
+                    JOptionPane.showMessageDialog(this, "Them thanh cong");
+                    loadDataCT();
+                }else{
+                    JOptionPane.showMessageDialog(this, "Them that bai");
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
             }
-        } catch (Exception e) {
-            e.printStackTrace();
         }
         
-        //Tính thành tiền
-        thanhTien= donGia*soLuong;
-        
-        //Thêm cơ sở dữ liệu 
-        String sqlInsert="Insert into DONHANGCHITIET (MaDonHangChiTiet, MaDH, MaSP, SoLuong, ThanhTien) values(?,?,?,?,?)";
-        try {
-            Connection conn= DataConnection.open();
-            PreparedStatement ps= conn.prepareStatement(sqlInsert);
-            ps.setString(1, "DHC" + System.currentTimeMillis());//Tạo mã tự động
-            ps.setString(2, maDonHang);
-            ps.setString(3, maSanPham);
-            ps.setInt(4, soLuong);
-            ps.setFloat(5, thanhTien);
-            ps.executeUpdate();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        
-        //Cập nhật lại bảng
-        loadTableData(maDonHang);
     }//GEN-LAST:event_btnAddActionPerformed
 
     private void btnCapNhatTongTienActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCapNhatTongTienActionPerformed
@@ -644,9 +678,30 @@ public class DonHangJFrame extends javax.swing.JFrame {
         capNhatTongTien();
     }//GEN-LAST:event_btnCapNhatTongTienActionPerformed
 
-    private void jTextField7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField7ActionPerformed
+    private void txtThanhtienActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtThanhtienActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField7ActionPerformed
+    }//GEN-LAST:event_txtThanhtienActionPerformed
+
+    private void cboMaSPActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cboMaSPActionPerformed
+        // TODO add your handling code here:
+        String maSP = (String) cboMaSP.getSelectedItem();
+    if (maSP != null && !maSP.isEmpty()) {
+        DonHangChiTietDAO dao = new DonHangChiTietDAO();
+        float Gia = dao.getDonGiaBySP(maSP);
+        txtThanhtien.setText(String.valueOf(Gia)); // Hiển thị đơn giá vào txtThanhtien
+        
+    } else {
+        txtThanhtien.setText(""); // Nếu không có mã sản phẩm, xóa txtThanhtien
+    }
+    }//GEN-LAST:event_cboMaSPActionPerformed
+
+    private void cboMaNVActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cboMaNVActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cboMaNVActionPerformed
+
+    private void jButton9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton9ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton9ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -720,8 +775,6 @@ public class DonHangJFrame extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTabbedPane jTabbedPane1;
-    private javax.swing.JTextField jTextField2;
-    private javax.swing.JTextField jTextField7;
     private javax.swing.JTextField jTextField8;
     private javax.swing.JTable tblDonHang;
     private javax.swing.JTable tblDonHangChiTiet;
@@ -729,7 +782,9 @@ public class DonHangJFrame extends javax.swing.JFrame {
     private javax.swing.JTextField txtMaDonHang;
     private javax.swing.JTextField txtNgayTao;
     private javax.swing.JTextField txtSoLuong;
+    private javax.swing.JTextField txtThanhtien;
     private javax.swing.JTextField txtTimKiem;
     private javax.swing.JTextField txtTongTien;
+    private javax.swing.JTextField txtdhct;
     // End of variables declaration//GEN-END:variables
 }
