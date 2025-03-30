@@ -131,4 +131,33 @@ public class DonHangChiTietDAO {
         }
         return null;
     }
+    public List<String> getMaDH(){
+        String sql="Select MaDH From  DONHANG";
+        List<String> dsMaDH = new ArrayList<>();
+        try {
+            Connection conn=DataConnection.open();
+            PreparedStatement p= conn.prepareStatement(sql);
+            ResultSet rs = p.executeQuery();
+            while(rs.next()){
+                dsMaDH.add(rs.getString("MaDH"));
+            }
+            
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return dsMaDH;
+        
+    }
+    public boolean delete(DonHangChiTiet dh){
+        String sql="DELETE FROM DONHANGCHITIET WHERE MaDonHangChiTiet=?";
+        try {
+            Connection con=DataConnection.open();
+            PreparedStatement preStm= con.prepareStatement(sql);           
+            preStm.setString(1, dh.getMaDH());
+    return preStm.executeUpdate()>0;
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return false;
+    }
 }

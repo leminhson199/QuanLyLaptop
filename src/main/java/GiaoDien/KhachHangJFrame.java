@@ -15,7 +15,9 @@ import javax.swing.table.DefaultTableModel;
  * @author admin
  */
 public class KhachHangJFrame extends javax.swing.JFrame {
-DefaultTableModel tbModel;
+
+    DefaultTableModel tbModel;
+
     /**
      * Creates new form KhachHangJFrame
      */
@@ -24,6 +26,7 @@ DefaultTableModel tbModel;
         init();
         loadData();
     }
+
     public void init() {
         tbModel = new DefaultTableModel();
         tbModel.setColumnIdentifiers(new String[]{"Mã KH", "Tên KH", "Gmail", "SDT", "Địa chỉ"});
@@ -38,13 +41,16 @@ DefaultTableModel tbModel;
             tbModel.addRow(new Object[]{kh.getMaKH(), kh.getTenKH(), kh.getGmail(), kh.getSDT(), kh.getDiaChi()});
         }
     }
-    void clear(){
+
+    void clear() {
         txtMaKH.setText("");
         txtTenKH.setText("");
         txtGmail.setText("");
         txtSDT.setText("");
         txtDiaChi.setText("");
+        txttimkiem.setText("");
     }
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -65,7 +71,7 @@ DefaultTableModel tbModel;
         txtMaKH = new javax.swing.JTextField();
         btnLamMoi = new javax.swing.JButton();
         txtTenKH = new javax.swing.JTextField();
-        jTextField1 = new javax.swing.JTextField();
+        txttimkiem = new javax.swing.JTextField();
         txtGmail = new javax.swing.JTextField();
         jButton1 = new javax.swing.JButton();
         txtSDT = new javax.swing.JTextField();
@@ -78,7 +84,6 @@ DefaultTableModel tbModel;
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Phần mềm quản lý Laptop - quản lý khách hàng");
-        setPreferredSize(new java.awt.Dimension(683, 512));
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel1.setText("QUẢN LÝ KHÁCH HÀNG");
@@ -190,7 +195,7 @@ DefaultTableModel tbModel;
                             .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(18, 18, 18)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(jTextField1)
+                            .addComponent(txttimkiem)
                             .addComponent(txtMaKH)
                             .addComponent(txtTenKH)
                             .addComponent(txtGmail)
@@ -214,7 +219,7 @@ DefaultTableModel tbModel;
                     .addGroup(layout.createSequentialGroup()
                         .addGap(24, 24, 24)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txttimkiem, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jLabel7))
                         .addGap(21, 21, 21))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
@@ -355,6 +360,33 @@ DefaultTableModel tbModel;
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         // TODO add your handling code here:
+        String maNCC = txttimkiem.getText().trim();
+        if (maNCC.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Vui lòng nhập mã để tìm kiếm!", "Thông báo", JOptionPane.WARNING_MESSAGE);
+            loadData();
+            return;
+        }
+        KhachHangDAO nccDao = new KhachHangDAO();
+        KhachHang kh = nccDao.FindId(maNCC);
+        if (kh != null) {
+            tbModel.setRowCount(0);
+            tbModel.addRow(new Object[]{
+                kh.getMaKH(),
+                kh.getTenKH(),
+                kh.getGmail(),
+                kh.getSDT(),
+                kh.getDiaChi()
+            });
+            txtMaKH.setText(kh.getMaKH());
+            txtTenKH.setText(kh.getTenKH());
+            txtGmail.setText(kh.getGmail());
+            txtSDT.setText(kh.getSDT());
+            txtDiaChi.setText(kh.getDiaChi());
+            tblBang.setRowSelectionInterval(0, 0);
+        } else {
+            JOptionPane.showMessageDialog(this, "Không tìm thấy khách hàng với mã: " + maNCC, "Thông báo", JOptionPane.ERROR_MESSAGE);
+            loadData();
+        }
     }//GEN-LAST:event_jButton1ActionPerformed
 
     /**
@@ -407,12 +439,12 @@ DefaultTableModel tbModel;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTextField jTextField1;
     private javax.swing.JTable tblBang;
     private javax.swing.JTextField txtDiaChi;
     private javax.swing.JTextField txtGmail;
     private javax.swing.JTextField txtMaKH;
     private javax.swing.JTextField txtSDT;
     private javax.swing.JTextField txtTenKH;
+    private javax.swing.JTextField txttimkiem;
     // End of variables declaration//GEN-END:variables
 }

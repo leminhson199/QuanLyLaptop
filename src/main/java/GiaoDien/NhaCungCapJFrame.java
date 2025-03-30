@@ -15,7 +15,9 @@ import javax.swing.table.DefaultTableModel;
  * @author admin
  */
 public class NhaCungCapJFrame extends javax.swing.JFrame {
-DefaultTableModel tbModel;
+
+    DefaultTableModel tbModel;
+
     /**
      * Creates new form NhaCungCapJFrame
      */
@@ -24,19 +26,22 @@ DefaultTableModel tbModel;
         init();
         loadData();
     }
-    public void init(){
+
+    public void init() {
         tbModel = new DefaultTableModel();
-        tbModel.setColumnIdentifiers(new String []{"Mã NCC","Tên NCC","SDT","Email","Địa chỉ"});
+        tbModel.setColumnIdentifiers(new String[]{"Mã NCC", "Tên NCC", "SDT", "Email", "Địa chỉ"});
         tblBang.setModel(tbModel);
     }
-    public void loadData(){
+
+    public void loadData() {
         tbModel.setRowCount(0);
         NhaCungCapDAO dao = new NhaCungCapDAO();
         List<NhaCungCap> list = dao.FindAll();
         for (NhaCungCap ncc : list) {
-            tbModel.addRow(new Object[]{ncc.getMaNCC(),ncc.getTenNCC(),ncc.getSDT(),ncc.getEmail(),ncc.getDiaChi()});
+            tbModel.addRow(new Object[]{ncc.getMaNCC(), ncc.getTenNCC(), ncc.getSDT(), ncc.getEmail(), ncc.getDiaChi()});
         }
     }
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -125,6 +130,11 @@ DefaultTableModel tbModel;
 
         jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/Zoom.png"))); // NOI18N
         jButton1.setText("Tìm");
+        jButton1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton1ActionPerformed(evt);
+            }
+        });
 
         jLabel6.setText("Địa chỉ");
 
@@ -250,13 +260,13 @@ DefaultTableModel tbModel;
             NhaCungCap ncc = new NhaCungCap();
             ncc.setMaNCC(txtmaNCC.getText());
 
-            int chon=JOptionPane.showConfirmDialog(this, "Bạn có muốn xóa nhà cung cấp","Thông báo",JOptionPane.YES_NO_OPTION);
-            if(chon==JOptionPane.YES_OPTION){
-                if(dao.delete(ncc)){
-                    JOptionPane.showMessageDialog(this, "Xóa nhà cung cấp thành công","Thông báo",JOptionPane.INFORMATION_MESSAGE);
+            int chon = JOptionPane.showConfirmDialog(this, "Bạn có muốn xóa nhà cung cấp", "Thông báo", JOptionPane.YES_NO_OPTION);
+            if (chon == JOptionPane.YES_OPTION) {
+                if (dao.delete(ncc)) {
+                    JOptionPane.showMessageDialog(this, "Xóa nhà cung cấp thành công", "Thông báo", JOptionPane.INFORMATION_MESSAGE);
                     loadData();
-                }else{
-                    JOptionPane.showMessageDialog(this, "Xóa nhà cung cấp thất bại","Thông báo",JOptionPane.ERROR_MESSAGE);
+                } else {
+                    JOptionPane.showMessageDialog(this, "Xóa nhà cung cấp thất bại", "Thông báo", JOptionPane.ERROR_MESSAGE);
                 }
             }
         } catch (Exception e) {
@@ -266,9 +276,9 @@ DefaultTableModel tbModel;
 
     private void tblBangMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblBangMouseClicked
         // TODO add your handling code here:
-        int row=tblBang.getSelectedRow();
-        if(row>=0){
-            String ma=(String) tblBang.getValueAt(row, 0);
+        int row = tblBang.getSelectedRow();
+        if (row >= 0) {
+            String ma = (String) tblBang.getValueAt(row, 0);
             NhaCungCapDAO dao = new NhaCungCapDAO();
             NhaCungCap ncc = dao.FindId(ma);
             txtmaNCC.setText(ncc.getMaNCC());
@@ -290,13 +300,13 @@ DefaultTableModel tbModel;
             ncc.setEmail(txtemail.getText());
             ncc.setDiaChi(txtdiachi.getText());
 
-            int chon=JOptionPane.showConfirmDialog(this, "Bạn có muốn thêm nhà cung cấp","Thông báo",JOptionPane.YES_NO_OPTION);
-            if(chon==JOptionPane.YES_OPTION){
-                if(dao.insert(ncc)){
-                    JOptionPane.showMessageDialog(this, "Thêm nhà cung cấp thành công","Thông báo",JOptionPane.INFORMATION_MESSAGE);
+            int chon = JOptionPane.showConfirmDialog(this, "Bạn có muốn thêm nhà cung cấp", "Thông báo", JOptionPane.YES_NO_OPTION);
+            if (chon == JOptionPane.YES_OPTION) {
+                if (dao.insert(ncc)) {
+                    JOptionPane.showMessageDialog(this, "Thêm nhà cung cấp thành công", "Thông báo", JOptionPane.INFORMATION_MESSAGE);
                     loadData();
-                }else{
-                    JOptionPane.showMessageDialog(this, "Thêm nhà cung cấp thất bại","Thông báo",JOptionPane.ERROR_MESSAGE);
+                } else {
+                    JOptionPane.showMessageDialog(this, "Thêm nhà cung cấp thất bại", "Thông báo", JOptionPane.ERROR_MESSAGE);
                 }
             }
         } catch (Exception e) {
@@ -315,13 +325,13 @@ DefaultTableModel tbModel;
             ncc.setDiaChi(txtdiachi.getText());
             ncc.setMaNCC(txtmaNCC.getText());
 
-            int chon=JOptionPane.showConfirmDialog(this, "Bạn có muốn sửa nhà cung cấp","Thông báo",JOptionPane.YES_NO_OPTION);
-            if(chon==JOptionPane.YES_OPTION){
-                if(dao.update(ncc)){
-                    JOptionPane.showMessageDialog(this, "Sửa nhà cung cấp thành công","Thông báo",JOptionPane.INFORMATION_MESSAGE);
+            int chon = JOptionPane.showConfirmDialog(this, "Bạn có muốn sửa nhà cung cấp", "Thông báo", JOptionPane.YES_NO_OPTION);
+            if (chon == JOptionPane.YES_OPTION) {
+                if (dao.update(ncc)) {
+                    JOptionPane.showMessageDialog(this, "Sửa nhà cung cấp thành công", "Thông báo", JOptionPane.INFORMATION_MESSAGE);
                     loadData();
-                }else{
-                    JOptionPane.showMessageDialog(this, "Sửa nhà cung cấp thất bại","Thông báo",JOptionPane.ERROR_MESSAGE);
+                } else {
+                    JOptionPane.showMessageDialog(this, "Sửa nhà cung cấp thất bại", "Thông báo", JOptionPane.ERROR_MESSAGE);
                 }
             }
         } catch (Exception e) {
@@ -331,8 +341,46 @@ DefaultTableModel tbModel;
 
     private void btnClearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClearActionPerformed
         // TODO add your handling code here:
-        
+        txtmaNCC.setText("");
+        txttenNCC.setText("");
+        txtsdt.setText("");
+        txtemail.setText("");
+        txtdiachi.setText("");
+        txttimKiem.setText("");
+
     }//GEN-LAST:event_btnClearActionPerformed
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        // TODO add your handling code here:
+        String maNCC = txttimKiem.getText().trim();
+        if (maNCC.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Vui lòng nhập mã để tìm kiếm!", "Thông báo", JOptionPane.WARNING_MESSAGE);
+            loadData();
+            return;
+        }
+        NhaCungCapDAO nccDao = new NhaCungCapDAO();
+        NhaCungCap ncc = nccDao.FindId(maNCC);
+        if (ncc != null) {
+            tbModel.setRowCount(0);
+            tbModel.addRow(new Object[]{
+                ncc.getMaNCC(),
+                ncc.getTenNCC(),
+                ncc.getSDT(),
+                ncc.getEmail(),
+                ncc.getDiaChi()
+            });
+            txtmaNCC.setText(ncc.getMaNCC());
+        txttenNCC.setText(ncc.getTenNCC());
+        txtsdt.setText(ncc.getSDT());
+        txtemail.setText(ncc.getEmail());
+        txtdiachi.setText(ncc.getDiaChi());
+            tblBang.setRowSelectionInterval(0, 0); 
+        } else {
+            JOptionPane.showMessageDialog(this, "Không tìm thấy nhà cung cấp với mã: " + maNCC, "Thông báo", JOptionPane.ERROR_MESSAGE);  
+            loadData();
+        }
+        
+    }//GEN-LAST:event_jButton1ActionPerformed
 
     /**
      * @param args the command line arguments
