@@ -454,11 +454,49 @@ public class SanPhamJFrame extends javax.swing.JFrame {
 
     private void btnTimKiem2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTimKiem2ActionPerformed
         // TODO add your handling code here:
+         String MaSP = txtimKiem.getText().trim();
+        if (MaSP.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Vui lòng nhập mã để tìm kiếm!", "Thông báo", JOptionPane.WARNING_MESSAGE);
+            loadData();
+            return;
+        }
+       SanPhamDAO spdao = new SanPhamDAO();
+       SanPham sp = spdao.FindId(MaSP);
+        if (sp != null) {
+            tbModel.setRowCount(0);
+            tbModel.addRow(new Object[]{
+                sp.getMasp(),
+                sp.getMancc(),
+                sp.getTensp(),
+                sp.getHang(),
+                sp.getGia(),
+                sp.getSoluongtonkho(),
+                sp.getMota()
+            });
+         txtMaSP.setText(sp.getMasp());
+            cboMaNCC.setSelectedItem(String.valueOf(sp.getMancc()));
+            txtTenSP.setText(sp.getTensp());
+            txthang.setText(sp.getHang());
+            txtgia.setText(String.valueOf(sp.getGia()));
+            txtSoLuongTonKho.setText(String.valueOf(sp.getSoluongtonkho()));
+             txtMoTa.setText(sp.getMota());
+            tblBang.setRowSelectionInterval(0, 0); 
+        } else {
+            JOptionPane.showMessageDialog(this, "Không tìm thấy sản phẩm với mã: " + MaSP, "Thông báo", JOptionPane.ERROR_MESSAGE);  
+            loadData();
+        }
         
     }//GEN-LAST:event_btnTimKiem2ActionPerformed
 
     private void btnLamMoi2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLamMoi2ActionPerformed
         // TODO add your handling code here:
+        txtMaSP.setText("");
+        txtTenSP.setText("");
+        txthang.setText("");
+        txtgia.setText("");
+        txtSoLuongTonKho.setText("");
+        txtMoTa.setText("");
+        txtimKiem.setText("");
     }//GEN-LAST:event_btnLamMoi2ActionPerformed
 
     /**
