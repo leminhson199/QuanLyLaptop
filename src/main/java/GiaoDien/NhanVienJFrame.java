@@ -120,7 +120,16 @@ private  DefaultTableModel tblModel;
 
     // Kiểm tra số điện thoại (chỉ chứa số và có đúng 10 chữ số)
     if (!soDienThoai.matches("^\\d{10}$")) {
-        JOptionPane.showMessageDialog(this, "Số điện thoại phải gồm 10 chữ số!");
+        JOptionPane.showMessageDialog(this, "Số điện thoại phải gồm 10 số!");
+        return;
+    }
+    // **Thêm kiểm tra radio button**
+    if (!rdoNam.isSelected() && !rdoNu.isSelected()) {
+        JOptionPane.showMessageDialog(this, "Vui lòng chọn giới tính!");
+        return;
+    }
+    if (!rdoQuanLy.isSelected() && !rdoNhanVien.isSelected()) {
+        JOptionPane.showMessageDialog(this, "Vui lòng chọn chức vụ!");
         return;
     }
 
@@ -197,7 +206,7 @@ private  DefaultTableModel tblModel;
 
     // Kiểm tra số điện thoại (chỉ chứa số và có đúng 10 chữ số)
     if (!soDienThoai.matches("^\\d{10}$")) {
-        JOptionPane.showMessageDialog(this, "Số điện thoại phải gồm 10 chữ số!");
+        JOptionPane.showMessageDialog(this, "Số điện thoại phải gồm 10 số!");
         return;
     }
 

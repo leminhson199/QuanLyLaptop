@@ -44,23 +44,31 @@ void DangNhap() {
     String strPassWord = new String(txtMatKhau.getPassword()).trim();
 
     // Kiểm tra nhập rỗng
-    if (strMaNV.isEmpty() || strPassWord.isEmpty()) {
-        JOptionPane.showMessageDialog(this, "Vui lòng nhập đầy đủ mã nhân viên và mật khẩu!", "Lỗi", JOptionPane.ERROR_MESSAGE);
+    if (strMaNV.isEmpty() && strPassWord.isEmpty()) {
+        JOptionPane.showMessageDialog(this, "Vui lòng nhập mã nhân viên và mật khẩu!", "Lỗi", JOptionPane.ERROR_MESSAGE);
+        return;
+    }
+    if (strMaNV.isEmpty()) {
+        JOptionPane.showMessageDialog(this, "Vui lòng nhập mã nhân viên!", "Lỗi", JOptionPane.ERROR_MESSAGE);
+        return;
+    }
+    if (strPassWord.isEmpty()) {
+        JOptionPane.showMessageDialog(this, "Vui lòng nhập mật khẩu!", "Lỗi", JOptionPane.ERROR_MESSAGE);
         return;
     }
 
     // Lấy nhân viên từ database
-    NhanVien nv = dao.findByID(strMaNV); // Đổi từ selectById thành findByID
+    NhanVien nv = dao.findByID(strMaNV);
 
     // Kiểm tra tài khoản có tồn tại không
     if (nv == null) {
-        JOptionPane.showMessageDialog(this, "Sai tên đăng nhập!", "Lỗi", JOptionPane.ERROR_MESSAGE);
+        JOptionPane.showMessageDialog(this, "Mã nhân viên không chính xác!", "Lỗi", JOptionPane.ERROR_MESSAGE);
         return;
     }
 
     // Kiểm tra mật khẩu
     if (!nv.getMatKhau().equals(strPassWord)) {
-        JOptionPane.showMessageDialog(this, "Sai mật khẩu!", "Lỗi", JOptionPane.ERROR_MESSAGE);
+        JOptionPane.showMessageDialog(this, "Mật khẩu không chính xác!", "Lỗi", JOptionPane.ERROR_MESSAGE);
         return;
     }
 
@@ -73,6 +81,8 @@ void DangNhap() {
     TrangChu trangChu = new TrangChu();
     trangChu.setVisible(true);
 }
+
+
 
 
 
