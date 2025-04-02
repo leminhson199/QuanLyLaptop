@@ -4,11 +4,15 @@
  */
 package GiaoDien;
 
+import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author admin
  */
 public class HoaDonJFrame extends javax.swing.JFrame {
+    DefaultTableModel tbModel;
+    DefaultTableModel tbModelCT;
 
     /**
      * Creates new form DonHangJFrame
