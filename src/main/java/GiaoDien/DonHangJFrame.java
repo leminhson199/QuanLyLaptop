@@ -104,30 +104,6 @@ public class DonHangJFrame extends javax.swing.JFrame {
         }
     }
 
-    //Tải dữ liệu từ bảng Đơn hàng chi tiết vào JTable
-    public void loadTableData(String maDonHang) {
-        DefaultTableModel model = (DefaultTableModel) tblDonHangChiTiet.getModel();
-        model.setRowCount(0);
-        String sql = "Select * from DONHANGCHITIET where MaDH=?";
-        try {
-            Connection conn = DataConnection.open();
-            PreparedStatement ps = conn.prepareStatement(sql);
-            ps.setString(1, maDonHang);
-            ResultSet rs = ps.executeQuery();
-            while (rs.next()) {
-                model.addRow(new Object[]{rs.getString("MaDonHangChiTiet"),
-                    rs.getString("MaDH"),
-                    rs.getString("MaSP"),
-                    rs.getInt("SoLuong"),
-                    rs.getFloat("ThanhTien")});
-
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
-    //FillToTableCT
-
     // Tính tổng thành tiền
     public float tinhTongThanhTien(String maDonHang) {
         float tongThanhTien = 0;
@@ -205,8 +181,6 @@ public class DonHangJFrame extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Phần mềm quản lý Laptop - quản lý đơn hàng");
-
-        txtMaDH.setText("DH01");
 
         jLabel3.setText("Mã nhân viên");
 
@@ -312,6 +286,12 @@ public class DonHangJFrame extends javax.swing.JFrame {
                 .addComponent(btnLamMoi)
                 .addContainerGap(16, Short.MAX_VALUE))
         );
+
+        cboMaKH.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cboMaKHActionPerformed(evt);
+            }
+        });
 
         jLabel6.setText("Ngày tạo");
 
@@ -481,6 +461,12 @@ public class DonHangJFrame extends javax.swing.JFrame {
         cboMaSP.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 cboMaSPActionPerformed(evt);
+            }
+        });
+
+        txtSoLuong.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtSoLuongActionPerformed(evt);
             }
         });
 
@@ -769,6 +755,7 @@ public class DonHangJFrame extends javax.swing.JFrame {
 
     private void cboMaNVActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cboMaNVActionPerformed
         // TODO add your handling code here:
+        
     }//GEN-LAST:event_cboMaNVActionPerformed
 
     private void jButton9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton9ActionPerformed
@@ -917,8 +904,8 @@ public class DonHangJFrame extends javax.swing.JFrame {
         DonHangChiTietDAO daoCT = new DonHangChiTietDAO();
         DonHangChiTiet dh = daoCT.FindId(maDHCT);
         if (dh != null) {
-            tbModel.setRowCount(0);
-            tbModel.addRow(new Object[]{
+            tbModelCT.setRowCount(0);
+            tbModelCT.addRow(new Object[]{
                 dh.getMaDonHangChiTiet(),
                 dh.getMaDH(),
                 dh.getMaSP(),              
@@ -936,6 +923,14 @@ public class DonHangJFrame extends javax.swing.JFrame {
             loadDataCT();
         }
     }//GEN-LAST:event_jButton10ActionPerformed
+
+    private void txtSoLuongActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtSoLuongActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtSoLuongActionPerformed
+
+    private void cboMaKHActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cboMaKHActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cboMaKHActionPerformed
 
     /**
      * @param args the command line arguments

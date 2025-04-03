@@ -52,12 +52,12 @@ public class HoaDonChiTietDAO {
         return false;
     }
     
-    public boolean delete(String maHDCT){
+    public boolean delete(HoaDonChiTiet hdct){
         String sql="delete from HOADONCHITIET where MaHoaDonChiTiet=?";
         try {
             Connection conn=DataConnection.open();
             PreparedStatement ps= conn.prepareStatement(sql);
-            ps.setString(1, maHDCT);
+            ps.setString(1, hdct.getMaHDCT());
             return ps.executeUpdate()>0;
         } catch (Exception e) {
             e.printStackTrace();
@@ -110,6 +110,72 @@ public class HoaDonChiTietDAO {
             e.printStackTrace();
         }
         return null;
+    }
+    
+    public List<String> getHD(){
+        String sql="select MaHD from HOADON";
+        List<String> dsMaHD=new ArrayList<>();
+        try {
+            Connection conn=DataConnection.open();
+            PreparedStatement ps= conn.prepareStatement(sql);
+            ResultSet rs=ps.executeQuery();
+            while(rs.next()){
+                dsMaHD.add(rs.getString("MaHD"));
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return dsMaHD;
+    }
+    
+    public List<String> getDH(){
+        String sql="select MaDH from DONHANG";
+        List<String> dsMaDH=new ArrayList<>();
+        try {
+            Connection conn=DataConnection.open();
+            PreparedStatement ps= conn.prepareStatement(sql);
+            ResultSet rs= ps.executeQuery();
+            while(rs.next()){
+                dsMaDH.add(rs.getString("MaDH"));
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return dsMaDH;
+    }
+    
+    public int getSoLuongSP(String MaDHCT){
+        int soLuong=0;
+        String sql= "select SoLuong from DONHANGCHITIET where MaDonHangChiTiet=?";
+        try {
+            Connection con = DataConnection.open();
+            PreparedStatement preStm = con.prepareStatement(sql);
+            preStm.setString(1, MaDHCT);
+            ResultSet rs= preStm.executeQuery();
+            if(rs.next()){
+                soLuong=rs.getInt("SoLuong");
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return soLuong;
+    }
+    
+    public float getThanhTienSP(String MaDHCT){
+        float thanhTien=0;
+        String sql="select ThanhTien from DONHANGCHITIET where MaDonHangChiTiet=?";
+        try {
+            Connection con = DataConnection.open();
+            PreparedStatement preStm = con.prepareStatement(sql);
+            preStm.setString(1, MaDHCT);
+            ResultSet rs=preStm.executeQuery();
+            if(rs.next()){
+                thanhTien=rs.getFloat("ThanhTien");
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return thanhTien;
     }
     
 }

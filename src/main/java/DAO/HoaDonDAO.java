@@ -108,4 +108,21 @@ public class HoaDonDAO {
         }
         return null;
     }
+    
+    public String getMaKH(String MaDHCT){
+        HoaDon hd=new HoaDon();
+        String sql="select MaKH from DONHANGCHITIET where MaDonHangChiTiet=?";
+        try {
+            Connection conn=DataConnection.open();
+            PreparedStatement ps= conn.prepareStatement(sql);
+            ps.setString(1, MaDHCT);
+            ResultSet rs=ps.executeQuery();
+            if(rs.next()){
+                hd.setMaKH(rs.getString("MaKH"));
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
 }

@@ -4,6 +4,16 @@
  */
 package GiaoDien;
 
+import DAO.DataConnection;
+import DAO.HoaDonChiTietDAO;
+import DAO.HoaDonDAO;
+import Model.HoaDon;
+import Model.HoaDonChiTiet;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.util.List;
+import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
 /**
@@ -11,6 +21,7 @@ import javax.swing.table.DefaultTableModel;
  * @author admin
  */
 public class HoaDonJFrame extends javax.swing.JFrame {
+
     DefaultTableModel tbModel;
     DefaultTableModel tbModelCT;
 
@@ -19,6 +30,68 @@ public class HoaDonJFrame extends javax.swing.JFrame {
      */
     public HoaDonJFrame() {
         initComponents();
+        initTable();
+        initTableCT();
+        loadData();
+        loadDataCT();
+        loadMaDH();
+        loadMaHD();
+
+    }
+
+    //Load Data HoaDon
+    public void initTable() {
+        tbModel = new DefaultTableModel();
+        tbModel.setColumnIdentifiers(new String[]{"Mã hoá đơn", "Mã KH", "Mã SP", "Ngày tạo", "Tổng tiền"});
+        tblHoaDon.setModel(tbModel);
+    }
+
+    public void loadData() {
+        tbModel.setNumRows(0);
+        HoaDonDAO dao = new HoaDonDAO();
+        List<HoaDon> list = dao.findAll();
+        for (HoaDon hoaDon : list) {
+            tbModel.addRow(new Object[]{hoaDon.getMaHD(), hoaDon.getMaKH(), hoaDon.getMaSP(), hoaDon.getNgayTao(), hoaDon.getTongTien()});
+        }
+    }
+
+    //Load Data HoaDonChiTiet
+    public void initTableCT() {
+        tbModelCT = new DefaultTableModel();
+        tbModelCT.setColumnIdentifiers(new String[]{"Mã hoá đơn chi tiết", "Mã HD", "Mã DH", "Mã SP", "Số lượng", "Thành tiền"});
+        tblHoaDonCT.setModel(tbModelCT);
+    }
+
+    public void loadDataCT() {
+        tbModelCT.setNumRows(0);
+        HoaDonChiTietDAO dao = new HoaDonChiTietDAO();
+        List<HoaDonChiTiet> list = dao.findAll();
+        for (HoaDonChiTiet hoaDonChiTiet : list) {
+            tbModelCT.addRow(new Object[]{hoaDonChiTiet.getMaHDCT(),
+                hoaDonChiTiet.getMaHD(),
+                hoaDonChiTiet.getMaDH(),
+                hoaDonChiTiet.getMaSP(),
+                hoaDonChiTiet.getSoLuong(),
+                hoaDonChiTiet.getThanhTien()});
+        }
+    }
+
+    public void loadMaHD() {
+        HoaDonChiTietDAO dao = new HoaDonChiTietDAO();
+        List<String> listHDCT = dao.getHD();
+        cboMaHD.removeAllItems();
+        for (String maHD : listHDCT) {
+            cboMaHD.addItem(maHD);
+        }
+    }
+
+    public void loadMaDH() {
+        HoaDonChiTietDAO dao = new HoaDonChiTietDAO();
+        List<String> listHDCT = dao.getDH();
+        cboMaDH.removeAllItems();
+        for (String maDH : listHDCT) {
+            cboMaDH.addItem(maDH);
+        }
     }
 
     /**
@@ -32,13 +105,13 @@ public class HoaDonJFrame extends javax.swing.JFrame {
 
         jTabbedPane1 = new javax.swing.JTabbedPane();
         jPanel1 = new javax.swing.JPanel();
-        jTextField3 = new javax.swing.JTextField();
+        txtMaKH = new javax.swing.JTextField();
         jLabel5 = new javax.swing.JLabel();
         jLabel7 = new javax.swing.JLabel();
-        jTextField4 = new javax.swing.JTextField();
-        jTextField6 = new javax.swing.JTextField();
+        txtNgayTao = new javax.swing.JTextField();
+        txtMaNV = new javax.swing.JTextField();
         jLabel6 = new javax.swing.JLabel();
-        jTextField5 = new javax.swing.JTextField();
+        txtTongTien = new javax.swing.JTextField();
         jButton1 = new javax.swing.JButton();
         jButton2 = new javax.swing.JButton();
         jButton3 = new javax.swing.JButton();
@@ -47,57 +120,54 @@ public class HoaDonJFrame extends javax.swing.JFrame {
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
-        jTextField2 = new javax.swing.JTextField();
+        txtTimKiem = new javax.swing.JTextField();
+        txtMaHD = new javax.swing.JTextField();
         jButton5 = new javax.swing.JButton();
         jLabel4 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        tblHoaDon = new javax.swing.JTable();
         jPanel2 = new javax.swing.JPanel();
-        jTextField7 = new javax.swing.JTextField();
+        txtThanhTien = new javax.swing.JTextField();
         jTextField8 = new javax.swing.JTextField();
         jButton6 = new javax.swing.JButton();
         jLabel8 = new javax.swing.JLabel();
-        jButton7 = new javax.swing.JButton();
+        btnThem = new javax.swing.JButton();
         jLabel9 = new javax.swing.JLabel();
-        jButton8 = new javax.swing.JButton();
-        jTextField9 = new javax.swing.JTextField();
-        jButton9 = new javax.swing.JButton();
-        jComboBox1 = new javax.swing.JComboBox<>();
-        jButton10 = new javax.swing.JButton();
+        btnSua = new javax.swing.JButton();
+        txtMaHDCT = new javax.swing.JTextField();
+        btnXoa = new javax.swing.JButton();
+        cboMaHD = new javax.swing.JComboBox<>();
+        btnReset = new javax.swing.JButton();
         jLabel10 = new javax.swing.JLabel();
         jScrollPane2 = new javax.swing.JScrollPane();
-        jTable2 = new javax.swing.JTable();
+        tblHoaDonCT = new javax.swing.JTable();
         jPanel4 = new javax.swing.JPanel();
         jLabel11 = new javax.swing.JLabel();
-        jComboBox2 = new javax.swing.JComboBox<>();
+        cboMaDH = new javax.swing.JComboBox<>();
         jLabel12 = new javax.swing.JLabel();
-        jTextField10 = new javax.swing.JTextField();
+        txtSoLuong = new javax.swing.JTextField();
         jLabel13 = new javax.swing.JLabel();
         jLabel14 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Phần mềm quản lý Laptop - Hệ thống hóa đơn");
 
-        jTextField3.setText("KH01");
-
         jLabel5.setText("Ngày tạo");
 
         jLabel7.setText("Mã nhân viên");
 
-        jTextField4.setText("20/3/2025");
-
-        jTextField6.setText("NV01");
-
         jLabel6.setText("Tổng tiền");
-
-        jTextField5.setText("200000");
 
         jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/Zoom.png"))); // NOI18N
         jButton1.setText("Tìm kiếm");
 
         jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/Add.png"))); // NOI18N
         jButton2.setText("Thêm");
+        jButton2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton2ActionPerformed(evt);
+            }
+        });
 
         jButton3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/Edit.png"))); // NOI18N
         jButton3.setText("Sửa");
@@ -113,16 +183,13 @@ public class HoaDonJFrame extends javax.swing.JFrame {
 
         jLabel3.setText("Tìm kiếm");
 
-        jTextField2.setText("HD01");
-
         jButton5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/Delete.png"))); // NOI18N
         jButton5.setText("Xóa");
 
         jLabel4.setText("Mã khách hàng");
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        tblHoaDon.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {"HD01", "KH01", "NV01", "20/3/2025", "200000"},
                 {null, null, null, null, null},
                 {null, null, null, null, null},
                 {null, null, null, null, null}
@@ -131,7 +198,12 @@ public class HoaDonJFrame extends javax.swing.JFrame {
                 "Mã hóa đơn", "Mã khách hàng", "Mã nhân viên", "Ngày tạo", "Tổng tiền"
             }
         ));
-        jScrollPane1.setViewportView(jTable1);
+        tblHoaDon.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tblHoaDonMouseClicked(evt);
+            }
+        });
+        jScrollPane1.setViewportView(tblHoaDon);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -149,12 +221,12 @@ public class HoaDonJFrame extends javax.swing.JFrame {
                     .addComponent(jLabel6))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jTextField6)
-                    .addComponent(jTextField4)
-                    .addComponent(jTextField1)
-                    .addComponent(jTextField2)
-                    .addComponent(jTextField3)
-                    .addComponent(jTextField5))
+                    .addComponent(txtMaNV)
+                    .addComponent(txtNgayTao)
+                    .addComponent(txtTimKiem)
+                    .addComponent(txtMaHD)
+                    .addComponent(txtMaKH)
+                    .addComponent(txtTongTien))
                 .addGap(39, 39, 39)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(jButton1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -175,22 +247,22 @@ public class HoaDonJFrame extends javax.swing.JFrame {
                 .addGap(38, 38, 38)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel3)
-                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtTimKiem, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jButton1))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel2)
-                    .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtMaHD, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jButton2))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel4)
-                    .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtMaKH, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jButton3))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel7)
-                    .addComponent(jTextField6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtMaNV, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jButton5))
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
@@ -198,13 +270,13 @@ public class HoaDonJFrame extends javax.swing.JFrame {
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                    .addComponent(jTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(txtNgayTao, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(jLabel5))
                                 .addGap(18, 18, 18)
                                 .addComponent(jLabel6))
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addGap(37, 37, 37)
-                                .addComponent(jTextField5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addComponent(txtTongTien, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                         .addGap(55, 55, 55))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(18, 18, 18)
@@ -216,36 +288,61 @@ public class HoaDonJFrame extends javax.swing.JFrame {
 
         jTabbedPane1.addTab("Hóa đơn", jPanel1);
 
-        jTextField7.setText("200000");
-
         jButton6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/Zoom in.png"))); // NOI18N
         jButton6.setText("Tìm kiếm");
+        jButton6.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton6ActionPerformed(evt);
+            }
+        });
 
         jLabel8.setText("Mã hóa đơn chi tiết");
 
-        jButton7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/Add.png"))); // NOI18N
-        jButton7.setText("Thêm");
+        btnThem.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/Add.png"))); // NOI18N
+        btnThem.setText("Thêm");
+        btnThem.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnThemActionPerformed(evt);
+            }
+        });
 
         jLabel9.setText("Mã hóa đơn");
 
-        jButton8.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/Edit.png"))); // NOI18N
-        jButton8.setText("Sửa");
+        btnSua.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/Edit.png"))); // NOI18N
+        btnSua.setText("Sửa");
+        btnSua.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSuaActionPerformed(evt);
+            }
+        });
 
-        jTextField9.setText("HDCT01");
+        btnXoa.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/Delete.png"))); // NOI18N
+        btnXoa.setText("Xóa");
+        btnXoa.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnXoaActionPerformed(evt);
+            }
+        });
 
-        jButton9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/Delete.png"))); // NOI18N
-        jButton9.setText("Xóa");
+        cboMaHD.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cboMaHDActionPerformed(evt);
+            }
+        });
 
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "HD01" }));
-
-        jButton10.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/Refresh.png"))); // NOI18N
-        jButton10.setText("Làm mới");
+        btnReset.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/Refresh.png"))); // NOI18N
+        btnReset.setText("Làm mới");
+        btnReset.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnResetActionPerformed(evt);
+            }
+        });
 
         jLabel10.setText("Mã đơn hàng");
 
-        jTable2.setModel(new javax.swing.table.DefaultTableModel(
+        tblHoaDonCT.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {"HDCT01", "HD01", "DH01", "1", "200000"},
+                {"", "", "", "", ""},
                 {null, null, null, null, null},
                 {null, null, null, null, null},
                 {null, null, null, null, null}
@@ -254,17 +351,20 @@ public class HoaDonJFrame extends javax.swing.JFrame {
                 "Mã hóa đơn chi tiết", "Mã hóa đơn", "Mã đơn hàng", "Số lượng", "Thành tiền"
             }
         ));
-        jScrollPane2.setViewportView(jTable2);
+        jScrollPane2.setViewportView(tblHoaDonCT);
 
         jLabel11.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel11.setText("HÓA ĐƠN CHI TIẾT");
         jPanel4.add(jLabel11);
 
-        jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "DH01" }));
+        cboMaDH.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " " }));
+        cboMaDH.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cboMaDHActionPerformed(evt);
+            }
+        });
 
         jLabel12.setText("Số lượng");
-
-        jTextField10.setText("1");
 
         jLabel13.setText("Thành tiền");
 
@@ -286,22 +386,22 @@ public class HoaDonJFrame extends javax.swing.JFrame {
                     .addComponent(jLabel13))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jTextField9)
-                    .addComponent(jTextField10, javax.swing.GroupLayout.DEFAULT_SIZE, 287, Short.MAX_VALUE)
+                    .addComponent(txtMaHDCT)
+                    .addComponent(txtSoLuong, javax.swing.GroupLayout.DEFAULT_SIZE, 287, Short.MAX_VALUE)
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(cboMaDH, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(cboMaHD, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(0, 0, Short.MAX_VALUE))
                     .addComponent(jTextField8)
-                    .addComponent(jTextField7))
+                    .addComponent(txtThanhTien))
                 .addGap(46, 46, 46)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(jButton6, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jButton7, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jButton8, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jButton9, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jButton10, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(btnThem, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btnSua, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btnXoa, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btnReset, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
                 .addContainerGap()
@@ -320,27 +420,27 @@ public class HoaDonJFrame extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel8)
-                    .addComponent(jTextField9, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton7))
+                    .addComponent(txtMaHDCT, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnThem))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel9)
-                    .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton8))
+                    .addComponent(cboMaHD, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnSua))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel10)
-                    .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton9))
+                    .addComponent(cboMaDH, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnXoa))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel12)
-                    .addComponent(jTextField10, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton10))
+                    .addComponent(txtSoLuong, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnReset))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel13)
-                    .addComponent(jTextField7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtThanhTien, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 18, Short.MAX_VALUE)
                 .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(22, 22, 22))
@@ -352,6 +452,193 @@ public class HoaDonJFrame extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnResetActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnResetActionPerformed
+        // TODO add your handling code here:
+        txtMaHDCT.setText("");
+        txtSoLuong.setText("");
+        txtThanhTien.setText("");
+    }//GEN-LAST:event_btnResetActionPerformed
+
+    private void btnThemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnThemActionPerformed
+        // TODO add your handling code here:
+        if (txtMaHDCT.getText().equals("")) {
+            JOptionPane.showMessageDialog(this, "Vui long nhap hoa don chi tiet");
+            return;
+        }
+        if (txtSoLuong.getText().equals("")) {
+            JOptionPane.showMessageDialog(this, "Vui long nhap so luong");
+            return;
+        }
+        try {
+            Integer.parseInt(txtSoLuong.getText());
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Số lượng không hợp lệ");
+        }
+        HoaDonChiTiet hdct = new HoaDonChiTiet();
+        hdct.setMaHDCT(txtMaHDCT.getText());
+        hdct.setMaHD((String) cboMaHD.getSelectedItem());
+        hdct.setMaDH((String) cboMaDH.getSelectedItem());
+        hdct.setSoLuong(Integer.parseInt(txtSoLuong.getText()));
+        hdct.setThanhTien(Float.parseFloat(txtThanhTien.getText()));
+        int chon = JOptionPane.showConfirmDialog(this, "Bạn có muốn thêm hoá đơn chi tiết mới không ?");
+        if (chon == JOptionPane.YES_OPTION) {
+            try {
+                HoaDonChiTietDAO dao = new HoaDonChiTietDAO();
+                if (dao.insert(hdct)) {
+                    JOptionPane.showMessageDialog(this, "Thêm hoá đơn chi tiết thành công");
+                    loadDataCT();
+                } else {
+                    JOptionPane.showMessageDialog(this, "Thêm hoá đơn chi tiết thất bại");
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+    }//GEN-LAST:event_btnThemActionPerformed
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+        // TODO add your handling code here:
+        if(txtMaHD.getText().equals("")){
+            JOptionPane.showMessageDialog(this, "Vui lòng nhập mã hoá đơn");
+            return;
+        }
+        if(txtMaKH.getText().equals("")){
+            JOptionPane.showMessageDialog(this, "Vui lòng nhập mã khách hàng");
+            return;
+        }
+        
+    }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void cboMaHDActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cboMaHDActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cboMaHDActionPerformed
+
+    private void cboMaDHActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cboMaDHActionPerformed
+        // TODO add your handling code here:
+        String maDH = (String) cboMaDH.getSelectedItem();
+        if (maDH != null && !maDH.isEmpty()) {
+            HoaDonChiTietDAO dao = new HoaDonChiTietDAO();
+            float soLuong = dao.getSoLuongSP(maDH);
+            float thanhTien = dao.getThanhTienSP(maDH);
+            txtSoLuong.setText(String.valueOf(soLuong));
+            txtThanhTien.setText(String.valueOf(thanhTien));
+        } else {
+            txtThanhTien.setText("");
+        }
+    }//GEN-LAST:event_cboMaDHActionPerformed
+
+    private void btnSuaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSuaActionPerformed
+        // TODO add your handling code here:
+        if (txtMaHDCT.getText().equals("")) {
+            JOptionPane.showMessageDialog(this, "Vui lòng nhập hoá đơn chi tiết");
+            return;
+        }
+        if (txtSoLuong.getText().equals("")) {
+            JOptionPane.showMessageDialog(this, "Vui lòng nhập số lượng");
+            return;
+        }
+        if (txtThanhTien.getText().equals("")) {
+            JOptionPane.showMessageDialog(this, "Vui lòng nhập thành tiền");
+            return;
+        }
+        HoaDonChiTiet hdct = new HoaDonChiTiet();
+        hdct.setMaHDCT(txtMaHDCT.getText());
+        hdct.setMaHD((String) cboMaHD.getSelectedItem());
+        hdct.setMaDH((String) cboMaDH.getSelectedItem());
+        hdct.setSoLuong(Integer.parseInt(txtSoLuong.getText()));
+        hdct.setThanhTien(Float.parseFloat(txtThanhTien.getText()));
+        int chon = JOptionPane.showConfirmDialog(this, "Bạn có muốn sửa hoá đơn chi tiết này không ?");
+        if (chon == JOptionPane.YES_OPTION) {
+            try {
+                HoaDonChiTietDAO dao = new HoaDonChiTietDAO();
+                if (dao.update(hdct)) {
+                    JOptionPane.showMessageDialog(this, "Cập nhật hoá đơn chi tiết thành công");
+                    loadDataCT();
+                } else {
+                    JOptionPane.showMessageDialog(this, "Cập nhật thất bại");
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+    }//GEN-LAST:event_btnSuaActionPerformed
+
+    private void btnXoaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnXoaActionPerformed
+        // TODO add your handling code here:
+        if (txtMaHDCT.getText().equals("")) {
+            JOptionPane.showMessageDialog(this, "Vui lòng nhập hoá đơn chi tiết");
+            return;
+        }
+        try {
+            HoaDonChiTietDAO dao = new HoaDonChiTietDAO();
+            HoaDonChiTiet hdct = new HoaDonChiTiet();
+            hdct.setMaHDCT(txtMaHDCT.getText());
+
+            int chon = JOptionPane.showConfirmDialog(this, "Bạn có muốn xoá hoá đơn chi tiết này không ?");
+            if (chon == JOptionPane.YES_OPTION) {
+                try {
+                    if (dao.delete(hdct)) {
+                        JOptionPane.showMessageDialog(this, "Xoá hoá đơn thành công");
+                        loadDataCT();
+                    } else {
+                        JOptionPane.showMessageDialog(this, "Xoá thất bại");
+                        return;
+                    }
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }//GEN-LAST:event_btnXoaActionPerformed
+
+    private void jButton6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton6ActionPerformed
+        // TODO add your handling code here:
+        String maHDCT = txtMaHDCT.getText().trim();
+        if (maHDCT.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Vui lòng nhập mã hoá đơn chi tiết cần tìm kiếm!", "Thông báo", JOptionPane.WARNING_MESSAGE);
+            loadDataCT();
+            return;
+        }
+        HoaDonChiTietDAO daoCT = new HoaDonChiTietDAO();
+        HoaDonChiTiet hdct = daoCT.findId(maHDCT);
+        if (hdct != null) {
+            tbModelCT.setNumRows(0);
+            tbModelCT.addRow(new Object[]{
+                hdct.getMaHDCT(),
+                hdct.getMaHD(),
+                hdct.getMaDH(),
+                hdct.getSoLuong(),
+                hdct.getThanhTien()});
+            txtMaHDCT.setText(hdct.getMaHDCT());
+            cboMaHD.setSelectedItem(hdct.getMaHD());
+            cboMaDH.setSelectedItem(hdct.getMaDH());
+            txtSoLuong.setText(String.valueOf(hdct.getSoLuong()));
+            txtThanhTien.setText(String.valueOf(hdct.getThanhTien()));
+            tblHoaDonCT.setRowSelectionInterval(0, 0);
+        }else{
+            JOptionPane.showMessageDialog(this, "Không tìm thấy hoá đơn chi tiết với mã: "+maHDCT,"Thông báo", JOptionPane.ERROR_MESSAGE);
+            loadDataCT();
+        }
+
+    }//GEN-LAST:event_jButton6ActionPerformed
+
+    private void tblHoaDonMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblHoaDonMouseClicked
+        // TODO add your handling code here:
+        int row=tblHoaDonCT.getSelectedRow();
+        if(row>=0){
+           String maCT= (String) tblHoaDonCT.getValueAt(row, 0);
+           HoaDonChiTietDAO dao=new HoaDonChiTietDAO();
+           HoaDonChiTiet hdct= dao.findId(maCT);
+           txtMaHDCT.setText(hdct.getMaHDCT());
+            cboMaHD.setSelectedItem(hdct.getMaHD());
+            cboMaDH.setSelectedItem(hdct.getMaDH());
+            txtSoLuong.setText(String.valueOf(hdct.getSoLuong()));
+            txtThanhTien.setText(String.valueOf(hdct.getThanhTien()));
+        }
+    }//GEN-LAST:event_tblHoaDonMouseClicked
 
     /**
      * @param args the command line arguments
@@ -390,18 +677,18 @@ public class HoaDonJFrame extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnReset;
+    private javax.swing.JButton btnSua;
+    private javax.swing.JButton btnThem;
+    private javax.swing.JButton btnXoa;
+    private javax.swing.JComboBox<String> cboMaDH;
+    private javax.swing.JComboBox<String> cboMaHD;
     private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton10;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton4;
     private javax.swing.JButton jButton5;
     private javax.swing.JButton jButton6;
-    private javax.swing.JButton jButton7;
-    private javax.swing.JButton jButton8;
-    private javax.swing.JButton jButton9;
-    private javax.swing.JComboBox<String> jComboBox1;
-    private javax.swing.JComboBox<String> jComboBox2;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
@@ -423,17 +710,17 @@ public class HoaDonJFrame extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTabbedPane jTabbedPane1;
-    private javax.swing.JTable jTable1;
-    private javax.swing.JTable jTable2;
-    private javax.swing.JTextField jTextField1;
-    private javax.swing.JTextField jTextField10;
-    private javax.swing.JTextField jTextField2;
-    private javax.swing.JTextField jTextField3;
-    private javax.swing.JTextField jTextField4;
-    private javax.swing.JTextField jTextField5;
-    private javax.swing.JTextField jTextField6;
-    private javax.swing.JTextField jTextField7;
     private javax.swing.JTextField jTextField8;
-    private javax.swing.JTextField jTextField9;
+    private javax.swing.JTable tblHoaDon;
+    private javax.swing.JTable tblHoaDonCT;
+    private javax.swing.JTextField txtMaHD;
+    private javax.swing.JTextField txtMaHDCT;
+    private javax.swing.JTextField txtMaKH;
+    private javax.swing.JTextField txtMaNV;
+    private javax.swing.JTextField txtNgayTao;
+    private javax.swing.JTextField txtSoLuong;
+    private javax.swing.JTextField txtThanhTien;
+    private javax.swing.JTextField txtTimKiem;
+    private javax.swing.JTextField txtTongTien;
     // End of variables declaration//GEN-END:variables
 }
