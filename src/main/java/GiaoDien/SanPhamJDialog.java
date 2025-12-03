@@ -16,6 +16,7 @@ DefaultTableModel tbModel;
     public SanPhamJDialog(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         init();
     }
     public void init() {
@@ -134,7 +135,7 @@ DefaultTableModel tbModel;
 
         jLabel5.setText("Hãng");
 
-        cboNCC.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Microsoft", "gyat" }));
+        cboNCC.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Microsoft", "dell" }));
 
         jLabel6.setText("Giá");
 
